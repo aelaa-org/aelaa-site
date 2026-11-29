@@ -5,7 +5,7 @@
 <script>/* Language: Chinese browsers see /zh/, all others the English pages. ?lang=zh or ?lang=en overrides and is remembered. */(function(H){try{if(H.indexOf(location.hostname)<0)return;var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')localStorage.setItem('aelaa-lang',q);var p=localStorage.getItem('aelaa-lang');var zh=p?p==='zh':/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');var path=location.pathname,inZh=path.indexOf('/zh/')===0||path==='/zh',rest=location.search+location.hash;if(zh&&!inZh)location.replace('/zh'+path+rest);else if(!zh&&inZh)location.replace((path.slice(3)||'/')+rest);}catch(e){}})(['aelaa.org','www.aelaa.org']);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AELAA | 学习、评估与认证教育者联盟</title>
-<meta name="description" content="学习、评估与认证教育者联盟（AELAA）：携手赋能教育者。会员每年 $39 起，包含答题卡考试的 AELAA 阅卷系统，可免费试用一周。">
+<meta name="description" content="学习、评估与认证教育者联盟（AELAA）：携手赋能教育者。会员每年 ¥280 起，包含答题卡考试的 AELAA 阅卷系统，可免费试用一周。">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,29 +224,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="head">
         <span class="eyebrow">会员</span>
         <h2>加入 AELAA</h2>
-        <p>会员面向教育者、评估人员和认证协调人员开放。请选择包含您所需工具的等级。每个等级按年付费，通过 Zeffy 以美元安全支付，并可加入一个面对相同问题的同行社区。</p>
+        <p>会员面向教育者、评估人员和认证协调人员开放。请选择包含您所需工具的等级。每个等级按年付费，可用银行卡（Visa、Mastercard 等）以人民币安全支付，并可加入一个面对相同问题的同行社区。</p>
       </div>
       <div class="trial">
         <p><b>免费试用一周。</b>第一次使用 AELAA？在 AELAA 阅卷系统创建账户即可免费使用七天（AELAA 口试系统 <span class="soon">即将推出</span>）。每个邮箱可试用一次。试用结束后，账户将暂停，直到您用同一邮箱支付会员费。</p>
         <a class="btn ghost" href="https://grader.aelaa.org/zh/">开始免费试用</a>
       </div>
-      <p class="tip-note"><b>结账时，Zeffy 会为其自身（而非 AELAA）添加一笔可选小费；您可以把小费改为 $0，只支付会员费。</b>所有付款均为最终付款，不予退款，请先利用免费试用周再做决定（<a href="terms/#refunds">退款政策</a>）。Zeffy 付款页面为英文。</p>
+      <p class="tip-note"><b>支持银行卡（Visa、Mastercard 等），以人民币付款，无额外费用。</b>支付宝和微信支付正在开通中。所有付款均为最终付款，不予退款，请先利用免费试用周再做决定（<a href="terms/#refunds">退款政策</a>）。付款时请填写您登录阅卷系统所用的邮箱。</p>
       <div class="tiers">
         <div class="tier">
           <span class="eyebrow">基础版</span>
-          <p class="price">$39 <small>/ 年</small></p>
+          <p class="price">¥280 <small>/ 年</small></p>
           <ul><li>AELAA 阅卷系统</li></ul>
-          <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships">加入基础版</a>
+          <a class="btn ghost" href="https://buy.stripe.com/dRmdR29w7fSMaMH9Qxe7m00">加入基础版</a>
         </div>
         <div class="tier">
           <span class="eyebrow">标准版</span>
-          <p class="price">$75 <small>/ 年</small></p>
+          <p class="price">¥540 <small>/ 年</small></p>
           <ul><li>AELAA 阅卷系统</li><li><span class="soon">即将推出</span><br>AELAA 口试系统</li></ul>
           <span class="btn disabled" aria-disabled="true">加入标准版</span>
         </div>
         <div class="tier">
           <span class="eyebrow">高级版</span>
-          <p class="price">$500 <small>/ 年</small></p>
+          <p class="price">¥3,600 <small>/ 年</small></p>
           <ul><li>AELAA 阅卷系统</li><li><span class="soon">即将推出</span><br>AELAA 口试系统</li><li><span class="soon">即将推出</span><br><a href="../accreditation/">认证工具</a>（英文）：课程映射、CIR 报告生成器和 AACSB 问答资料库</li></ul>
           <span class="btn disabled" aria-disabled="true">加入高级版</span>
         </div>
@@ -254,20 +254,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="wrap">
       <div class="trial" id="webinar">
-        <p><b>或报名 AELAA 阅卷系统网络研讨会：$39，含一年 AELAA 阅卷系统使用权。</b>这是一场 20 分钟的录播研讨会，完整演示从标准答案到试题分析的全过程。请用您将要登录的邮箱付款；几分钟内该邮箱即可获得一年阅卷系统使用权（基础版），研讨会在阅卷系统的<b>视频</b>页面。如果您的单位报销培训或研讨会费用、但不报销会员费，可选择此项。<b>已经是付费会员？</b>所有付费会员（基础版、标准版、高级版或机构名额）都已包含此研讨会，无需另行购买，请打开阅卷系统的“视频”页面。<b>为同事付费或需要机构使用权？请在付款前发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20webinar%20for%20our%20institution">contactaelaa@gmail.com</a></b>，我们会为您的人员设置机构名额。</p>
-        <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/aelaa-grader-webinar">报名网络研讨会</a>
+        <p><b>或报名 AELAA 阅卷系统网络研讨会：¥280，含一年 AELAA 阅卷系统使用权。</b>这是一场 20 分钟的录播研讨会，完整演示从标准答案到试题分析的全过程。请用您将要登录的邮箱付款；几分钟内该邮箱即可获得一年阅卷系统使用权（基础版），研讨会在阅卷系统的<b>视频</b>页面。如果您的单位报销培训或研讨会费用、但不报销会员费，可选择此项。<b>已经是付费会员？</b>所有付费会员（基础版、标准版、高级版或机构名额）都已包含此研讨会，无需另行购买，请打开阅卷系统的“视频”页面。<b>为同事付费或需要机构使用权？请在付款前发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20webinar%20for%20our%20institution">contactaelaa@gmail.com</a></b>，我们会为您的人员设置机构名额。</p>
+        <a class="btn ghost" href="https://buy.stripe.com/fZudR29w78qkdYT3s9e7m01">报名网络研讨会</a>
       </div>
     </div>
     <div class="wrap">
       <div class="trial">
-        <p><b>机构会员：任何等级均为每个名额每年 $35。</b>学校或院系可购买基础版、标准版或高级版名额，由本单位的管理员把名额分配给同事，并随人员变动调整。每个人保留自己的账户和自己保存的内容。如需开通，请发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a>，注明机构名称、等级和名额数量。</p>
+        <p><b>机构会员：任何等级均为每个名额每年 ¥250。</b>学校或院系可购买基础版、标准版或高级版名额，由本单位的管理员把名额分配给同事，并随人员变动调整。每个人保留自己的账户和自己保存的内容。如需开通，请发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a>，注明机构名称、等级和名额数量。</p>
       </div>
     </div>
     <div class="wrap two">
       <div class="card">
         <span class="eyebrow">使用流程</span>
         <h2>付款之后</h2>
-        <p>请用在 Zeffy 付款时的<b>同一邮箱</b>在阅卷系统创建账户，或继续使用免费试用周的账户。几分钟内即可开通，有效期一年。提前续费同一等级会在当前到期日基础上延长一年；升级到更高等级则立即以新等级开始新的一年。</p>
+        <p>请用付款时填写的<b>同一邮箱</b>在阅卷系统创建账户，或继续使用免费试用周的账户。几分钟内即可开通，有效期一年。提前续费同一等级会在当前到期日基础上延长一年；升级到更高等级则立即以新等级开始新的一年。</p>
         <p style="font-size:14.5px">有疑问？<a href="mailto:contactaelaa@gmail.com?subject=AELAA%20membership">contactaelaa@gmail.com</a></p>
       </div>
       <div class="card" id="contact">
