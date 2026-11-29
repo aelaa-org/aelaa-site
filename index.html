@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Language: Chinese browsers see /zh/, all others the English pages. ?lang=zh or ?lang=en overrides and is remembered. */(function(H){try{if(H.indexOf(location.hostname)<0)return;var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')localStorage.setItem('aelaa-lang',q);var p=localStorage.getItem('aelaa-lang');var zh=p?p==='zh':/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');var path=location.pathname,inZh=path.indexOf('/zh/')===0||path==='/zh',rest=location.search+location.hash;if(zh&&!inZh)location.replace('/zh'+path+rest);else if(!zh&&inZh)location.replace((path.slice(3)||'/')+rest);}catch(e){}})(['aelaa.org','www.aelaa.org']);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AELAA | Alliance of Educators for Learning, Assessment &amp; Accreditation</title>
 <meta name="description" content="The Alliance of Educators for Learning, Assessment & Accreditation. Empowering educators together. Membership from $39 a year includes the AELAA Grader for bubble-sheet exams; try it free for one week.">
@@ -189,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="btn ghost" href="#demo" style="color:#fff;border-color:#9FB4FF">Watch the 2-minute demo</a>
           <span class="btn disabled" aria-disabled="true">AELAA Oral Exams <span class="soon">Coming soon</span></span>
         </div>
-        <p class="note">Included in every AELAA membership, and free to try for one week. Sign in with the email on your membership. Answer sheets are read in your browser, so student names and scans never leave your computer. <a href="https://grader.aelaa.org/zh/" lang="zh-CN" style="color:#fff">中文版 AELAA 阅卷系统</a> (Chinese version).</p>
+        <p class="note">Included in every AELAA membership, and free to try for one week. Sign in with the email on your membership. Answer sheets are read in your browser, so student names and scans never leave your computer.</p>
       </div>
       <div class="sheet" aria-hidden="true">
         <span class="n">1</span><i></i><i class="f"></i><i></i><i></i><i></i>
