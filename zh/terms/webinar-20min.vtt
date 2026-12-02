@@ -1,0 +1,1045 @@
+WEBVTT
+
+1
+00:00:04.100 --> 00:00:06.904
+Hello, and welcome to the AELAA Grader webinar.
+
+2
+00:00:06.904 --> 00:00:10.185
+Thank you for spending the next twenty minutes with us.
+
+3
+00:00:10.185 --> 00:00:14.242
+Today I'm going to walk you through the Grader from start to finish.
+
+4
+00:00:14.242 --> 00:00:19.790
+By the end, you'll know how to set up an exam, print bubble sheets, scan and grade them, and,
+
+5
+00:00:19.790 --> 00:00:23.370
+most importantly, use the results to make your exams better.
+
+6
+00:00:24.270 --> 00:00:25.381
+Here's the plan.
+
+7
+00:00:25.381 --> 00:00:31.632
+First, I'll talk briefly about why we built this tool and how it protects student privacy.
+
+8
+00:00:31.632 --> 00:00:39.134
+Then we'll go step by step through the five tabs of the grader: the answer key, the bubble sheets, scanning,
+
+9
+00:00:39.134 --> 00:00:41.009
+results, and item analysis.
+
+10
+00:00:41.009 --> 00:00:47.955
+After that, I'll show you how to reuse an exam next term, and I'll finish with how membership works,
+
+11
+00:00:47.955 --> 00:00:50.872
+including the free trial and this webinar.
+
+12
+00:00:50.872 --> 00:00:57.540
+Everything you'll see is the real application, running with a sample exam of fictional students.
+
+13
+00:01:02.440 --> 00:01:08.276
+Multiple-choice exams are still one of the most practical ways to assess a large class.
+
+14
+00:01:08.276 --> 00:01:11.830
+But grading them has usually meant one of two things.
+
+15
+00:01:11.830 --> 00:01:15.855
+Either you feed sheets through a dedicated scanning machine,
+
+16
+00:01:15.855 --> 00:01:19.410
+often with special pre-printed forms you have to buy,
+
+17
+00:01:19.410 --> 00:01:26.050
+or you upload your students' work to an online service that charges per student and keeps copies of
+
+18
+00:01:26.050 --> 00:01:26.788
+their data.
+
+19
+00:01:26.788 --> 00:01:32.020
+Many instructors simply grade by hand, which takes hours and invites mistakes.
+
+20
+00:01:32.920 --> 00:01:38.932
+AELAA, the Alliance of Educators for Learning, Assessment and Accreditation,
+
+21
+00:01:38.932 --> 00:01:42.095
+wanted something better for its members.
+
+22
+00:01:42.095 --> 00:01:43.598
+The idea is simple.
+
+23
+00:01:43.598 --> 00:01:45.813
+Print sheets on any printer.
+
+24
+00:01:45.813 --> 00:01:50.875
+Scan them on any office scanner or photograph them with a phone.
+
+25
+00:01:50.875 --> 00:01:55.384
+Then let your own web browser do the reading and grading.
+
+26
+00:01:55.384 --> 00:02:00.130
+No special machine, no special paper, and no per-sheet fees.
+
+27
+00:02:01.030 --> 00:02:03.504
+Privacy shaped every design decision.
+
+28
+00:02:03.504 --> 00:02:09.523
+When you drop in your scans, each sheet is read inside your browser, on your own computer.
+
+29
+00:02:09.523 --> 00:02:14.337
+Student names, student IDs and the scan images never leave your machine.
+
+30
+00:02:14.337 --> 00:02:19.553
+The only thing sent to AELAA's server is the anonymous list of answer choices,
+
+31
+00:02:19.553 --> 00:02:23.900
+so it can be scored against the key, and nothing is stored there.
+
+32
+00:02:23.900 --> 00:02:29.250
+Your exams, rosters and grades are saved in your browser under your own account,
+
+33
+00:02:29.250 --> 00:02:32.660
+and you can export a backup file whenever you like.
+
+34
+00:02:37.560 --> 00:02:38.469
+Let's start.
+
+35
+00:02:38.469 --> 00:02:41.423
+When you sign in, you land on My exams.
+
+36
+00:02:41.423 --> 00:02:48.923
+This page lists every exam you've created, each with its own answer key, roster, sheets and grades.
+
+37
+00:02:48.923 --> 00:02:54.452
+To create a new one, type a title, say Exam 2, and the course or section.
+
+38
+00:02:54.452 --> 00:03:02.330
+Then choose the number of questions, anywhere from one to one hundred, and the number of answer choices,
+
+39
+00:03:02.330 --> 00:03:03.845
+from two up to five.
+
+40
+00:03:03.845 --> 00:03:10.360
+I'll make a forty-question exam with four choices, A through D, and click Create exam.
+
+41
+00:03:11.260 --> 00:03:14.969
+That takes us straight to step one, the answer key.
+
+42
+00:03:14.969 --> 00:03:17.733
+You'll see a grid with every question.
+
+43
+00:03:17.733 --> 00:03:23.769
+The simplest way to enter the key is to click the correct bubble for each question.
+
+44
+00:03:23.769 --> 00:03:28.933
+If more than one answer should be accepted, click more than one bubble,
+
+45
+00:03:28.933 --> 00:03:32.424
+and the grader will give credit for any of them.
+
+46
+00:03:32.424 --> 00:03:37.152
+At the top right, you can switch between Horizontal and Vertical,
+
+47
+00:03:37.152 --> 00:03:44.570
+to number the questions across the rows or down the columns, whichever matches how you read your exam.
+
+48
+00:03:44.570 --> 00:03:46.970
+The grader remembers your choice.
+
+49
+00:03:47.870 --> 00:03:52.633
+If you already have your key in a document, there's a faster way.
+
+50
+00:03:52.633 --> 00:03:56.591
+Type or paste it into this box as a string of letters.
+
+51
+00:03:56.591 --> 00:04:01.647
+Spaces are ignored, so you can group them in fives to stay organized.
+
+52
+00:04:01.647 --> 00:04:08.096
+Put letters in parentheses to accept several answers, and use a dash to skip a question.
+
+53
+00:04:08.096 --> 00:04:12.200
+Click Apply to key, and the whole grid fills in at once.
+
+54
+00:04:13.100 --> 00:04:15.204
+And here is my favorite option.
+
+55
+00:04:15.204 --> 00:04:22.329
+Take one of the exam's blank bubble sheets, fill it in with the correct answers, just as a student would,
+
+56
+00:04:22.329 --> 00:04:25.112
+and upload a scan or a phone photo of it.
+
+57
+00:04:25.112 --> 00:04:29.319
+The grader reads it and turns the marked bubbles into the key.
+
+58
+00:04:29.319 --> 00:04:35.970
+It's quick, and it means the key comes from exactly the same kind of sheet your students fill out.
+
+59
+00:04:35.970 --> 00:04:41.670
+You can also do this on the Scan tab by marking any scanned sheet as the answer key.
+
+60
+00:04:42.570 --> 00:04:49.152
+Next to each question you can set its point value, so a harder question can be worth two points.
+
+61
+00:04:49.152 --> 00:04:54.912
+You can also mark a question as Bonus, which gives everyone full credit, or Dropped,
+
+62
+00:04:54.912 --> 00:04:57.106
+which removes it from the total.
+
+63
+00:04:57.106 --> 00:05:03.140
+You can change any of these later, after grading, and every score updates automatically.
+
+64
+00:05:08.040 --> 00:05:10.736
+Step two is the Bubble sheets tab.
+
+65
+00:05:10.736 --> 00:05:15.572
+The preview on the right shows the sheet built for this exam.
+
+66
+00:05:15.572 --> 00:05:23.104
+It has boxes for the student's name, course, date and version, a ten-digit student number grid,
+
+67
+00:05:23.104 --> 00:05:26.909
+clear marking instructions, and the answer area.
+
+68
+00:05:26.909 --> 00:05:29.446
+The layout adjusts to your exam.
+
+69
+00:05:29.446 --> 00:05:37.850
+A short quiz gets large, easy-to-fill bubbles, and up to one hundred questions still fit on a single page.
+
+70
+00:05:38.750 --> 00:05:41.650
+Notice the four black squares in the corners.
+
+71
+00:05:41.650 --> 00:05:48.351
+The reader uses them to line up each scan, which is why it handles slightly crooked scans, phone photos,
+
+72
+00:05:48.351 --> 00:05:50.606
+and even sheets fed in upside down.
+
+73
+00:05:50.606 --> 00:05:57.050
+So, one practical tip: always print at one hundred percent, actual size, and don't trim the corners.
+
+74
+00:05:57.950 --> 00:06:03.200
+You can download blank sheets, as many copies as you need, or you can add a roster.
+
+75
+00:06:03.200 --> 00:06:07.565
+Paste your students as ID and name, one per line, or load a CSV file.
+
+76
+00:06:07.565 --> 00:06:09.969
+There's a template to get you started.
+
+77
+00:06:09.969 --> 00:06:16.674
+With a roster loaded, choose One per student, and the grader prints a personalized sheet for each student,
+
+78
+00:06:16.674 --> 00:06:19.141
+with the name and ID already filled in.
+
+79
+00:06:19.141 --> 00:06:24.771
+Names print correctly in any language, including accented letters and Chinese characters.
+
+80
+00:06:24.771 --> 00:06:30.780
+That removes the most common grading headache, which is students bubbling their ID incorrectly.
+
+81
+00:06:35.680 --> 00:06:39.038
+After the exam, collect the sheets and scan them.
+
+82
+00:06:39.038 --> 00:06:43.493
+Most office copiers can scan a whole stack straight into one PDF.
+
+83
+00:06:43.493 --> 00:06:50.072
+Scanning at one hundred fifty to three hundred dots per inch, in grayscale or color, works well.
+
+84
+00:06:50.072 --> 00:06:54.322
+If you don't have a scanner, photos from a phone are fine too.
+
+85
+00:06:54.322 --> 00:07:00.078
+Just lay each sheet flat, fill the frame, and avoid shadows over the corner squares.
+
+86
+00:07:00.078 --> 00:07:04.670
+Then drop the files onto the Scan tab, as many as you like at once.
+
+87
+00:07:04.670 --> 00:07:07.960
+Each sheet takes a fraction of a second to read.
+
+88
+00:07:08.860 --> 00:07:14.990
+For this webinar I'm using the built-in sample exam: a thirty-question biology midterm taken by
+
+89
+00:07:14.990 --> 00:07:16.990
+twenty-four fictional students.
+
+90
+00:07:16.990 --> 00:07:21.120
+You can load the same sample yourself from My exams to practice.
+
+91
+00:07:21.120 --> 00:07:25.121
+Each row shows the student, their ID, the score, and a status.
+
+92
+00:07:25.121 --> 00:07:27.960
+Most say Read, meaning everything was clear.
+
+93
+00:07:28.860 --> 00:07:30.701
+But the grader is careful.
+
+94
+00:07:30.701 --> 00:07:35.799
+Whenever something is ambiguous, it flags the sheet instead of guessing.
+
+95
+00:07:35.799 --> 00:07:39.198
+The Needs review filter shows just those sheets.
+
+96
+00:07:39.198 --> 00:07:44.720
+In this sample there are two: one with a question that has more than one mark,
+
+97
+00:07:44.720 --> 00:07:47.907
+and one whose student ID isn't on the roster.
+
+98
+00:07:47.907 --> 00:07:51.730
+It also flags faint marks, erasures and duplicate IDs.
+
+99
+00:07:52.630 --> 00:07:54.938
+Let's click Review on the first one.
+
+100
+00:07:54.938 --> 00:07:59.811
+On the left you see the actual scan, and on the right, what the grader read.
+
+101
+00:07:59.811 --> 00:08:02.119
+The flagged question is highlighted.
+
+102
+00:08:02.119 --> 00:08:05.709
+This student filled in two bubbles on question thirteen.
+
+103
+00:08:05.709 --> 00:08:12.185
+You can look at the scan, decide what the student intended, and click the right bubble to correct it,
+
+104
+00:08:12.185 --> 00:08:14.173
+or leave it as a multiple mark.
+
+105
+00:08:14.173 --> 00:08:15.968
+Then click Mark as reviewed.
+
+106
+00:08:15.968 --> 00:08:21.610
+The Next and Previous buttons let you move through the sheets without closing the panel.
+
+107
+00:08:22.510 --> 00:08:26.205
+The second sheet has a student number that isn't on the roster.
+
+108
+00:08:26.205 --> 00:08:29.313
+Usually that means the student mis-bubbled one digit.
+
+109
+00:08:29.313 --> 00:08:33.829
+Just type the correct ID here, and the sheet is matched to the right student.
+
+110
+00:08:33.829 --> 00:08:38.580
+This review panel is also where you can mark a filled-in sheet as the answer key.
+
+111
+00:08:39.480 --> 00:08:42.761
+And here's an ordinary sheet, for comparison.
+
+112
+00:08:42.761 --> 00:08:49.030
+The reader found the corners, read the student number and every answer, and scored it.
+
+113
+00:08:49.030 --> 00:08:54.207
+Green circles show correct answers and red circles show incorrect ones,
+
+114
+00:08:54.207 --> 00:08:57.050
+so you can check any sheet at a glance.
+
+115
+00:09:01.950 --> 00:09:03.414
+Step four is Results.
+
+116
+00:09:03.414 --> 00:09:09.341
+At the top you'll see the number of students, the total points and the class average.
+
+117
+00:09:09.341 --> 00:09:15.407
+The table lists every student with their score, percentage, number correct, and status,
+
+118
+00:09:15.407 --> 00:09:18.475
+sorted so the highest scores are at the top.
+
+119
+00:09:18.475 --> 00:09:25.377
+When you're ready, click Export grades to download a CSV file you can import into your gradebook or
+
+120
+00:09:25.377 --> 00:09:27.260
+learning management system.
+
+121
+00:09:28.160 --> 00:09:30.480
+Below that is the response matrix.
+
+122
+00:09:30.480 --> 00:09:34.029
+Each row is a student and each column is a question.
+
+123
+00:09:34.029 --> 00:09:37.918
+Green cells are correct answers, red cells are incorrect,
+
+124
+00:09:37.918 --> 00:09:41.603
+and the letter shows what the student actually marked.
+
+125
+00:09:41.603 --> 00:09:48.564
+At a glance you can spot patterns, like a column of red where the whole class missed the same concept,
+
+126
+00:09:48.564 --> 00:09:51.430
+or a student who left the last page blank.
+
+127
+00:09:56.330 --> 00:10:01.275
+Now for what I think is the most valuable part of the grader: item analysis.
+
+128
+00:10:01.275 --> 00:10:03.878
+Grading tells you how your students did.
+
+129
+00:10:03.878 --> 00:10:06.611
+Item analysis tells you how your exam did.
+
+130
+00:10:06.611 --> 00:10:12.988
+It shows which questions truly separated the students who knew the material from those who didn't,
+
+131
+00:10:12.988 --> 00:10:15.330
+and which questions might be flawed.
+
+132
+00:10:16.230 --> 00:10:23.647
+At the top are summary statistics: the mean and median, the standard deviation, and the range of scores.
+
+133
+00:10:23.647 --> 00:10:30.209
+Next is K R twenty reliability, which measures how consistently the exam as a whole measured
+
+134
+00:10:30.209 --> 00:10:33.561
+student knowledge, on a scale from zero to one.
+
+135
+00:10:33.561 --> 00:10:40.764
+This sample scores point eight six, which the grader labels high, suitable for high-stakes decisions.
+
+136
+00:10:40.764 --> 00:10:45.043
+Most classroom exams land between point six and point eight.
+
+137
+00:10:45.043 --> 00:10:48.395
+Beside it is the standard error of measurement,
+
+138
+00:10:48.395 --> 00:10:54.600
+which tells you how much a student's percentage could move on a retake by chance alone.
+
+139
+00:10:55.500 --> 00:11:00.045
+The histogram shows how scores are spread across ten-percent bands.
+
+140
+00:11:00.045 --> 00:11:04.183
+And on the right is a short list called Questions to look at.
+
+141
+00:11:04.183 --> 00:11:09.203
+The grader has already sorted every question into Good, Review or Problem,
+
+142
+00:11:09.203 --> 00:11:12.730
+so you don't have to interpret the numbers yourself.
+
+143
+00:11:13.630 --> 00:11:17.390
+Scroll down and you'll find a row for every question.
+
+144
+00:11:17.390 --> 00:11:21.931
+Difficulty is the percentage of students who answered correctly.
+
+145
+00:11:21.931 --> 00:11:28.459
+Discrimination compares the top twenty-seven percent of scorers with the bottom twenty-seven
+
+146
+00:11:28.459 --> 00:11:34.135
+percent; a good question is answered correctly much more often by the top group.
+
+147
+00:11:34.135 --> 00:11:39.598
+The point-biserial correlation measures the same idea across the whole class.
+
+148
+00:11:39.598 --> 00:11:43.500
+Each row ends with a verdict and a plain-language note.
+
+149
+00:11:44.400 --> 00:11:46.370
+Now look at question seven.
+
+150
+00:11:46.370 --> 00:11:50.382
+It's marked as a problem, with the note: check the key.
+
+151
+00:11:50.382 --> 00:11:51.403
+Let's open it.
+
+152
+00:11:51.403 --> 00:11:57.385
+The choice table shows that the keyed answer was chosen mostly by weaker students,
+
+153
+00:11:57.385 --> 00:12:01.179
+while the strongest students overwhelmingly chose D.
+
+154
+00:12:01.179 --> 00:12:05.337
+That pattern almost always means the key itself is wrong.
+
+155
+00:12:05.337 --> 00:12:13.070
+It happens to all of us: a typo when entering the key, or an answer that changed after a last-minute edit.
+
+156
+00:12:13.970 --> 00:12:18.369
+On the right, under Fix this question, you have three choices.
+
+157
+00:12:18.369 --> 00:12:23.903
+Change the key to D, give everyone credit, or drop the question from the exam.
+
+158
+00:12:23.903 --> 00:12:28.515
+It even shows what the reliability would be without the question.
+
+159
+00:12:28.515 --> 00:12:30.431
+I'll click Change key to D.
+
+160
+00:12:30.431 --> 00:12:33.907
+Instantly, every student's score is recalculated,
+
+161
+00:12:33.907 --> 00:12:38.732
+and the reliability rises from point eight six to point eight eight.
+
+162
+00:12:38.732 --> 00:12:41.570
+No re-scanning, and no spreadsheet work.
+
+163
+00:12:42.470 --> 00:12:44.812
+The other flags are worth a look too.
+
+164
+00:12:44.812 --> 00:12:48.610
+Questions fifteen and nineteen show negative discrimination,
+
+165
+00:12:48.610 --> 00:12:52.282
+which means weaker students did better than stronger ones.
+
+166
+00:12:52.282 --> 00:12:57.409
+That usually points to confusing wording or a distractor that's arguably correct.
+
+167
+00:12:57.409 --> 00:13:04.056
+Questions eleven, fourteen and twenty were very hard, with fewer than thirty percent answering correctly.
+
+168
+00:13:04.056 --> 00:13:10.070
+Maybe that topic needs more class time, or maybe the question needs rewriting before next term.
+
+169
+00:13:10.970 --> 00:13:14.243
+And if you ever forget what a statistic means,
+
+170
+00:13:14.243 --> 00:13:20.434
+there's a Reading the numbers panel at the bottom with a short explanation of each one.
+
+171
+00:13:20.434 --> 00:13:26.981
+You can also export the full item analysis to a CSV file, which is handy for course reports,
+
+172
+00:13:26.981 --> 00:13:29.970
+program review and accreditation evidence.
+
+173
+00:13:30.870 --> 00:13:35.021
+Item analysis also makes you a better question writer over time.
+
+174
+00:13:35.021 --> 00:13:38.912
+Here are a few habits that show up clearly in these numbers.
+
+175
+00:13:38.912 --> 00:13:41.117
+Make every wrong answer plausible.
+
+176
+00:13:41.117 --> 00:13:47.668
+A distractor that nobody chooses isn't doing any work, and the grader will note that no one chose it.
+
+177
+00:13:47.668 --> 00:13:53.764
+Keep the answer choices about the same length, because the longest choice is often a giveaway.
+
+178
+00:13:53.764 --> 00:14:00.120
+Avoid "all of the above" and "none of the above," and be careful with negatives like "which of the
+
+179
+00:14:00.120 --> 00:14:04.855
+following is not." When a question shows weak or negative discrimination,
+
+180
+00:14:04.855 --> 00:14:07.773
+read it again from a student's point of view,
+
+181
+00:14:07.773 --> 00:14:12.897
+and ask whether a strong student could reasonably argue for a different answer.
+
+182
+00:14:12.897 --> 00:14:18.150
+Small edits like these, term after term, are how a good exam becomes a great one.
+
+183
+00:14:19.050 --> 00:14:25.302
+And for those of you involved in assessment or accreditation, these results are useful evidence.
+
+184
+00:14:25.302 --> 00:14:29.665
+If you write a few questions to target a specific learning outcome,
+
+185
+00:14:29.665 --> 00:14:36.242
+you can look at how students performed on exactly those questions, and track that over several terms.
+
+186
+00:14:36.242 --> 00:14:42.298
+The reliability figure and the item statistics show that the exam itself was a sound measure.
+
+187
+00:14:42.298 --> 00:14:47.573
+And when you revise a weak question and see its discrimination improve next term,
+
+188
+00:14:47.573 --> 00:14:53.433
+that's a clear example of closing the loop, which is precisely what reviewers like to see.
+
+189
+00:14:53.433 --> 00:14:56.494
+Export the item analysis and the grades to CSV,
+
+190
+00:14:56.494 --> 00:15:02.420
+and you have the raw material for a course report or an assessment record in a few minutes.
+
+191
+00:15:07.320 --> 00:15:13.681
+Back on My exams, every exam you create stays listed, and the sample exam has a Sample label.
+
+192
+00:15:13.681 --> 00:15:21.068
+Copy makes a new exam with the same questions, answer key, points and roster, but without the graded sheets.
+
+193
+00:15:21.068 --> 00:15:25.788
+It's perfect for another section of the same course or for next term.
+
+194
+00:15:25.788 --> 00:15:31.670
+Export saves an exam as a project file, as a backup or to move it to another computer,
+
+195
+00:15:31.670 --> 00:15:35.090
+and Import adds a project file back as a new exam.
+
+196
+00:15:35.990 --> 00:15:40.321
+One thing to know: because your data stays on your own computer,
+
+197
+00:15:40.321 --> 00:15:43.637
+scan images are kept only while the page is open.
+
+198
+00:15:43.637 --> 00:15:51.014
+Grades are saved, so after you close the page, the review panel just shows a blank sheet instead of the scan.
+
+199
+00:15:51.014 --> 00:15:57.444
+If your browser's storage starts to run low, a banner appears with a button to export a backup.
+
+200
+00:15:57.444 --> 00:16:02.790
+That's rarely a concern; a typical browser can hold thousands of graded sheets.
+
+201
+00:16:07.690 --> 00:16:10.811
+Let me answer a few questions we hear often.
+
+202
+00:16:10.811 --> 00:16:12.655
+First: how accurate is it?
+
+203
+00:16:12.655 --> 00:16:19.181
+During development, the reader was tested on more than two thousand simulated answers across
+
+204
+00:16:19.181 --> 00:16:24.714
+thirteen different exam sizes, including upside-down sheets, with no misreads.
+
+205
+00:16:24.714 --> 00:16:30.246
+Just as important, when a mark is genuinely unclear, the grader doesn't guess.
+
+206
+00:16:30.246 --> 00:16:33.084
+It flags the sheet so you make the call.
+
+207
+00:16:33.084 --> 00:16:40.035
+Even so, we always recommend one real print-and-scan test with your own printer and scanner before
+
+208
+00:16:40.035 --> 00:16:41.170
+your first exam.
+
+209
+00:16:42.070 --> 00:16:43.718
+Second: how fast is it?
+
+210
+00:16:43.718 --> 00:16:48.087
+Reading takes about a tenth to a third of a second per sheet,
+
+211
+00:16:48.087 --> 00:16:53.889
+so a class of one hundred is graded in well under a minute once the scans are in.
+
+212
+00:16:53.889 --> 00:16:57.829
+In practice, the slowest step is walking to the copier.
+
+213
+00:16:57.829 --> 00:17:02.700
+And the cost of each sheet is just the paper and toner, a few cents.
+
+214
+00:17:03.600 --> 00:17:07.373
+Third: what should students use to fill in the sheet?
+
+215
+00:17:07.373 --> 00:17:13.067
+The instructions printed on every sheet say it plainly: use a number two pencil,
+
+216
+00:17:13.067 --> 00:17:15.274
+and fill the bubble completely.
+
+217
+00:17:15.274 --> 00:17:19.688
+Each sheet even shows examples of correct and incorrect marks.
+
+218
+00:17:19.688 --> 00:17:25.240
+Showing those examples before the exam saves you a lot of reviewing afterward.
+
+219
+00:17:26.140 --> 00:17:29.451
+Fourth: what if I give two versions of an exam?
+
+220
+00:17:29.451 --> 00:17:33.325
+The easiest approach is to create one exam per version.
+
+221
+00:17:33.325 --> 00:17:39.453
+Set up version A, then use Copy to make version B, enter its key, and print its sheets.
+
+222
+00:17:39.453 --> 00:17:45.370
+Each version is graded and analyzed on its own, and you can export grades from both.
+
+223
+00:17:46.270 --> 00:17:49.945
+And finally: what about a shared office computer?
+
+224
+00:17:49.945 --> 00:17:55.645
+Each account sees only its own exams, even on the same computer and browser.
+
+225
+00:17:55.645 --> 00:18:03.370
+Still, it's a good habit to export a project file when you finish grading, so you always have a backup.
+
+226
+00:18:08.270 --> 00:18:11.783
+The AELAA Grader is a benefit of AELAA membership.
+
+227
+00:18:11.783 --> 00:18:13.891
+There are three yearly levels.
+
+228
+00:18:13.891 --> 00:18:18.528
+Basic is thirty-nine dollars a year and includes the AELAA Grader.
+
+229
+00:18:18.528 --> 00:18:22.674
+Standard is seventy-five dollars and adds AELAA Oral Exams.
+
+230
+00:18:22.674 --> 00:18:30.333
+Premium is five hundred dollars and adds the accreditation tools: Curriculum Mapping, the CIR Report Builder,
+
+231
+00:18:30.333 --> 00:18:33.494
+and the AACSB question-and-answer depository.
+
+232
+00:18:33.494 --> 00:18:37.640
+There are no per-student or per-sheet charges at any level.
+
+233
+00:18:38.540 --> 00:18:42.215
+If you're new to AELAA, you can try it free for a week.
+
+234
+00:18:42.215 --> 00:18:47.159
+Create an account at grader dot aelaa dot org with your email, confirm it,
+
+235
+00:18:47.159 --> 00:18:51.836
+and your free week starts at your first sign-in, with Standard access,
+
+236
+00:18:51.836 --> 00:18:54.910
+so you can try both the Grader and Oral Exams.
+
+237
+00:18:55.810 --> 00:19:00.488
+There's a second way in, and it may be how you're watching this.
+
+238
+00:19:00.488 --> 00:19:07.287
+This webinar costs thirty-nine dollars, and it includes one full year of AELAA Grader access,
+
+239
+00:19:07.287 --> 00:19:11.088
+at the Basic level, for the email address that paid.
+
+240
+00:19:11.088 --> 00:19:16.936
+Within a few minutes of paying, create your Grader account with that same email.
+
+241
+00:19:16.936 --> 00:19:23.880
+Many schools reimburse training and webinar fees but not memberships, so this route is for you.
+
+242
+00:19:24.780 --> 00:19:31.553
+Departments and schools can buy seats for their faculty at thirty-five dollars per seat per year,
+
+243
+00:19:31.553 --> 00:19:35.883
+at any level, and a manager hands out the seats to colleagues.
+
+244
+00:19:35.883 --> 00:19:42.865
+If your institution wants to pay for this webinar for several people, or wants institutional access,
+
+245
+00:19:42.865 --> 00:19:45.170
+please email AELAA before paying.
+
+246
+00:19:45.170 --> 00:19:49.569
+A webinar payment gives access only to the one email that paid,
+
+247
+00:19:49.569 --> 00:19:53.060
+so we'll set up seats for your colleagues instead.
+
+248
+00:19:53.960 --> 00:19:55.141
+And one more thing.
+
+249
+00:19:55.141 --> 00:19:59.429
+Every current member can watch this webinar, and our two-minute demo,
+
+250
+00:19:59.429 --> 00:20:02.164
+at any time on the Videos tab in the Grader.
+
+251
+00:20:02.164 --> 00:20:05.831
+Point curious colleagues to the free week at aelaa dot org,
+
+252
+00:20:05.831 --> 00:20:09.560
+and come back to this webinar whenever you need a refresher.
+
+253
+00:20:14.460 --> 00:20:17.879
+Before your first real exam, here's my advice.
+
+254
+00:20:17.879 --> 00:20:24.792
+Do one practice run: print a sheet at actual size, fill it in, scan it, and check the result.
+
+255
+00:20:24.792 --> 00:20:32.670
+Print your sheets after the number of questions and choices are final, because the layout depends on them.
+
+256
+00:20:32.670 --> 00:20:37.130
+And if you can, use the roster to print personalized sheets.
+
+257
+00:20:38.030 --> 00:20:43.414
+That's the AELAA Grader: print on any printer, scan with any scanner or phone,
+
+258
+00:20:43.414 --> 00:20:49.143
+and get grades and item analysis in seconds, with your students' privacy protected.
+
+259
+00:20:49.143 --> 00:20:55.218
+To start your free week, or to tell a colleague about this webinar, go to aelaa dot org.
+
+260
+00:20:55.218 --> 00:20:59.981
+If you have questions, write to us at contact aelaa at gmail dot com.
+
+261
+00:20:59.981 --> 00:21:03.570
+Thank you so much for joining us, and happy grading!
