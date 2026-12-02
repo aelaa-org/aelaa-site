@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Language: Chinese browsers see /zh/, all others the English pages. ?lang=zh or ?lang=en overrides and is remembered. */(function(H){try{if(H.indexOf(location.hostname)<0)return;var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')localStorage.setItem('aelaa-lang',q);var p=localStorage.getItem('aelaa-lang');var zh=p?p==='zh':/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');var path=location.pathname,inZh=path.indexOf('/zh/')===0||path==='/zh',rest=location.search+location.hash;if(zh&&!inZh)location.replace('/zh'+path+rest);else if(!zh&&inZh)location.replace((path.slice(3)||'/')+rest);}catch(e){}})(['aelaa.org','www.aelaa.org']);</script>
+<script>/* Language: Chinese browsers see /zh/, all others the English pages. ?lang=zh or ?lang=en overrides and is remembered. DISABLED 2026-12-02 while the Chinese homepage is off: delete "return;" below to turn it back on. */(function(H){return;try{if(H.indexOf(location.hostname)<0)return;var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')localStorage.setItem('aelaa-lang',q);var p=localStorage.getItem('aelaa-lang');var zh=p?p==='zh':/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');var path=location.pathname,inZh=path.indexOf('/zh/')===0||path==='/zh',rest=location.search+location.hash;if(zh&&!inZh)location.replace('/zh'+path+rest);else if(!zh&&inZh)location.replace((path.slice(3)||'/')+rest);}catch(e){}})(['aelaa.org','www.aelaa.org']);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AELAA | Alliance of Educators for Learning, Assessment &amp; Accreditation</title>
 <meta name="description" content="The Alliance of Educators for Learning, Assessment & Accreditation. Empowering educators together. Membership from $39 a year includes the AELAA Grader for bubble-sheet exams; try it free for one week.">
@@ -262,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="wrap">
       <div class="trial">
-        <p><b>Institutional membership: $35 per seat per year, at Basic or Standard.</b> A school or department buys seats at Basic or Standard, and a manager there gives the seats to colleagues and moves them as people come and go. Each person keeps their own account and their own saved work. To set one up, email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a> with your institution’s name, level and number of seats.</p>
+        <p><b>Institutional membership: $35 per seat per year at Basic, or $70 per seat per year at Standard.</b> A school or department buys seats at Basic or Standard, and a manager there gives the seats to colleagues and moves them as people come and go. Each person keeps their own account and their own saved work. To set one up, email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a> with your institution’s name, level and number of seats.</p>
       </div>
     </div>
     <div class="wrap two">
