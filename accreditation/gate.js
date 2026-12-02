@@ -1,5 +1,5 @@
 /* AELAA Accreditation gate: shared sign-in and access check for every page in the Accreditation area.
-   Access = signed in + on the member list + not suspended + Premium membership ($500/year) paid
+   Access = signed in + on the member list + not suspended + Premium membership ($5,000 first year, then $500/year) paid
             through today or later (admins always pass). An earlier $500 Accreditation donation
             with a current accred_until also counts, on top of a current membership. A seat at an
             institution with a current Premium membership counts too, and so does a paying member's
@@ -24,7 +24,7 @@ const CONFIG={
   // While Premium/Accreditation is still being developed: no payment link, a "Coming soon" note instead.
   comingSoon:true,
   contactEmail:'contactaelaa@gmail.com',
-  premium:'$500'
+  premium:'$5,000 for the first year, then $500 a year'
 };
 let sb=null, me=null, opts={};
 const $=s=>document.querySelector(s);
@@ -76,23 +76,23 @@ function show(mode,o){
     return;
   }
   if(mode==='message'){ h(o.title); para(o.text); back(); return; }
-  if(mode==='notmember'){ h('Not on the member list'); para(me.email+' isn’t on the AELAA member list. The Accreditation area is for AELAA Premium members ('+CONFIG.premium+' a year).'); const j=el('p'); j.append(link('Join AELAA',CONFIG.joinUrl)); p.append(j); outBtn(); return; }
+  if(mode==='notmember'){ h('Not on the member list'); para(me.email+' isn’t on the AELAA member list. The Accreditation area is for AELAA Premium members ('+CONFIG.premium+').'); const j=el('p'); j.append(link('Join AELAA',CONFIG.joinUrl)); p.append(j); outBtn(); return; }
   if(mode==='expired'){ h('Membership has ended'); para('The AELAA membership for '+me.email+(me.paid_until?' ended on '+fmtDate(me.paid_until):' has no paid-through date')+'. Renew your membership to use the Accreditation area.'); const j=el('p'); j.append(link('Renew at aelaa.org',CONFIG.joinUrl)); p.append(j); outBtn(); return; }
   if(mode==='suspended'){ h('Account suspended'); para('AELAA has suspended access for '+me.email+'. To find out why or to restore it, email '+CONFIG.contactEmail+'.'); outBtn(); return; }
   if(mode==='nodonation'){
     h('Premium membership needed');
     const lvl={basic:'Basic',standard:'Standard'}[me.level], inst=me.instActive&&me.institution;
     const now=me.trial?'You are on the free trial, which covers the Grader (Oral Exams coming soon). '
-      :inst?'Your seat from '+inst.name+' is at the '+({basic:'Basic',standard:'Standard'}[inst.level]||inst.level)+' level, which doesn’t include Accreditation. Ask your institution’s AELAA manager about Premium seats, or get Premium on your own. '
+      :inst?'Your seat from '+inst.name+' is at the '+({basic:'Basic',standard:'Standard'}[inst.level]||inst.level)+' level, which doesn’t include Accreditation. Premium isn’t sold as institutional seats, so get it on your own. '
       :lvl?'Your '+lvl+' membership doesn’t include Accreditation. ':'';
     if(CONFIG.comingSoon){
       para(now+'The Accreditation area (Curriculum Mapping, CIR Report Builder and the AACSB Q&A Depository) is part of the Premium membership, which is still being developed.');
       const s=el('p'); s.append(el('b',null,'Coming soon. Premium isn’t open for purchase yet.')); p.append(s);
       outBtn(); return;
     }
-    para(now+'The Accreditation area (Curriculum Mapping, CIR Report Builder and the AACSB Q&A Depository) is part of the Premium membership: '+CONFIG.premium+' a year, which also covers the AELAA Grader and Oral Exams. Access usually starts within a few minutes of paying.');
+    para(now+'The Accreditation area (Curriculum Mapping, CIR Report Builder and the AACSB Q&A Depository) is part of the Premium membership ('+CONFIG.premium+'), which also covers the AELAA Grader and Oral Exams. Access usually starts within a few minutes of paying.');
     const j=el('p');
-    if(CONFIG.donateUrl){ const a=link('Get Premium ('+CONFIG.premium+'/year) on Zeffy',CONFIG.donateUrl); a.className='btn'; j.append(a); }
+    if(CONFIG.donateUrl){ const a=link('Get Premium on Zeffy',CONFIG.donateUrl); a.className='btn'; j.append(a); }
     else { j.append('To donate, email ',el('b',null,CONFIG.contactEmail),'.'); }
     p.append(j);
     if(CONFIG.donateUrl){ const t=el('p'); t.append(el('b',null,'At checkout, Zeffy adds an optional tip for Zeffy itself (not AELAA); you can change the tip to $0 and pay only the membership fee.')); p.append(t); }
