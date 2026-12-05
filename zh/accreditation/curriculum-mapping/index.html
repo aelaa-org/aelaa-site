@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>课程映射 · AELAA 认证工具</title>
+<link rel="icon" type="image/png" href="../../../logo.png">
+<link data-gate rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link data-gate rel="stylesheet" href="../../../accreditation/area.css">
+<style data-gate>:root{--display:"Libre Franklin","PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;--body:"Source Sans 3","PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif}</style>
+</head>
+<body>
+<!-- 中文版: the sign-in gate is in Chinese; the tool itself (from AELAA's server) is in English. -->
+<section class="gate" id="gate"><div class="panel" id="panel" aria-live="polite"><h1>课程映射</h1><p>正在检查您的登录状态…</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../gate.js"></script>
+<script src="../tool-loader.js"></script>
+<script>AELAATool.load({folder:'curriculum-mapper',title:'课程映射（英文工具）',scripts:['seed.js','app.js']});</script>
+</body>
+</html>

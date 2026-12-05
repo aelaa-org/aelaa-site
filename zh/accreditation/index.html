@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- 中文版 of /accreditation/index.html: keep the two in step. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AELAA 认证工具</title>
+<meta name="description" content="AELAA 认证工具：为会员提供课程映射、CIR 报告生成和 AACSB 问答资料库。">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../accreditation/area.css">
+<link rel="alternate" hreflang="en" href="https://aelaa.org/accreditation/">
+<style>
+:root{--display:"Libre Franklin","PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;--body:"Source Sans 3","PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif}
+.lang{font:600 14px/1 var(--display);color:var(--ink);text-decoration:none;margin-left:auto;margin-right:16px}
+.lang:hover{color:var(--blue)}
+/* Layout: intro band, then three equal tool cards. */
+.intro{padding-block:40px 28px;display:flex;flex-direction:column;gap:12px}
+.intro h1{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.01em}
+.intro p{color:var(--muted);max-width:70ch}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:56px}
+.tool{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:0 0 10px 10px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);background:#fff}
+.tool:hover{background:var(--mist)}
+.tool h2{font-size:21px;font-weight:800}
+.tool p{color:var(--muted);font-size:16px}
+.tool .go{margin-top:auto;font:700 15px/1 var(--display);color:var(--blue);padding-top:8px}
+.tool:hover .go{text-decoration:underline}
+.status{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-block:18px 40px}
+@media (max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="https://aelaa.org/zh/">
+      <img src="../../logo.png" alt="" width="36" height="34">
+      <span><b>AELAA</b><small>认证工具</small></span>
+    </a>
+    <a class="lang" href="../../accreditation/" lang="en" hreflang="en">English</a>
+    <div class="acct" id="acct" hidden>
+      <span id="acctEmail"></span>
+      <button class="linkbtn" id="btnOut" type="button">退出登录</button>
+    </div>
+  </div>
+</header>
+
+<section class="gate" id="gate"><div class="panel" id="panel" aria-live="polite"><h1>AELAA 认证工具</h1><p>正在检查您的登录状态…</p></div></section>
+
+<main id="app" hidden>
+  <div class="wrap intro">
+    <span class="eyebrow">高级版会员</span>
+    <h1>认证工具</h1>
+    <p>用于准备 AACSB 认证的工具：绘制课程映射，编写持续改进审查（CIR）报告，并了解其他院校如何处理同样的问题。工具本身目前为英文界面。</p>
+  </div>
+  <div class="wrap tools">
+    <a class="tool" href="curriculum-mapping/">
+      <span class="eyebrow">标准 4 和 5</span>
+      <h2>课程映射</h2>
+      <p>把课程学习目标对应到项目能力目标（引入、练习、掌握），找出覆盖缺口，开展课程映射同行评审，并通过表 5-1 跟踪学习成果保证（AoL）。</p>
+      <span class="go">打开课程映射（英文）→</span>
+    </a>
+    <a class="tool" href="cir-report/">
+      <span class="eyebrow">持续改进审查</span>
+      <h2>CIR 报告</h2>
+      <p>规划 CIR 时间表，为每项标准起草说明，生成表 2-1、3-1、3-2、5-1、8-1 和 9-1，并导出 Word 草稿。</p>
+      <span class="go">打开 CIR 报告生成器（英文）→</span>
+    </a>
+    <a class="tool" href="../../depository/">
+      <span class="eyebrow">同行解答</span>
+      <h2>AACSB 问答资料库</h2>
+      <p>近 500 个实际认证问题及同行解答摘要，按 2026 年 AACSB 全球标准分类。</p>
+      <span class="go">打开问答资料库（英文）→</span>
+    </a>
+  </div>
+  <div class="wrap status" id="status"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="gate.js"></script>
+<script>
+const fmt=iso=>new Date(iso+'T00:00').toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+AELAAGate.start({
+  title:'AELAA 认证工具',
+  onLock:()=>{ document.getElementById('app').hidden=true; },
+  onReady:async(sb,me,api)=>{
+    document.getElementById('app').hidden=false;
+    document.getElementById('acct').hidden=false;
+    document.getElementById('acctEmail').textContent=me.email;
+    document.getElementById('btnOut').onclick=api.signOut;
+    document.getElementById('status').textContent= me.role==='admin' ? '已以 AELAA 管理员身份登录。'
+      : me.upgradeTrial ? '您正在免费试用高级版，截止 '+new Date(me.upgrade_ends_at).toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'})+'。试用结束后如需继续使用认证工具，请用此邮箱在 aelaa.org 开通高级版。'
+      : me.viaInstitution ? '您的高级版名额来自 '+me.institution.name+'，有效期至 '+fmt(me.institution.paid_until)+'。'
+      : '您的高级版会员有效期至 '+fmt(me.level==='premium'||!me.accred_until||me.accred_until>me.paid_until?me.paid_until:me.accred_until)+'。';
+  }
+});
+</script>
+</body>
+</html>

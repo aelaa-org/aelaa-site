@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<script>/* Language: Chinese browsers see /zh/, all others the English pages. ?lang=zh or ?lang=en overrides and is remembered. */(function(H){try{if(H.indexOf(location.hostname)<0)return;var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')localStorage.setItem('aelaa-lang',q);var p=localStorage.getItem('aelaa-lang');var zh=p?p==='zh':/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');var path=location.pathname,inZh=path.indexOf('/zh/')===0||path==='/zh',rest=location.search+location.hash;if(zh&&!inZh)location.replace('/zh'+path+rest);else if(!zh&&inZh)location.replace((path.slice(3)||'/')+rest);}catch(e){}})(['aelaa.org','www.aelaa.org']);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>使用条款 | AELAA</title>
 <meta name="description" content="aelaa.org、AELAA 阅卷系统和 AELAA 认证工具的使用条款。">
+<link rel="alternate" hreflang="en" href="https://aelaa.org/terms/">
 <link rel="icon" type="image/png" href="../../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@ footer .wrap{max-width:1080px;display:flex;justify-content:space-between;gap:12p
 <footer>
   <div class="wrap">
     <span>版权所有 © 2026 Alliance of Educators for Learning, Assessment &amp; Accreditation（学习、评估与认证教育者联盟）。保留所有权利。</span>
-    <span><a href="https://grader.aelaa.org/zh/">AELAA 阅卷系统</a> · <a href="../../accreditation/">认证工具（英文）</a> · <a href="./">使用条款</a></span>
+    <span><a href="https://grader.aelaa.org/zh/">AELAA 阅卷系统</a> · <a href="../accreditation/">认证工具</a> · <a href="./">使用条款</a> · <a href="../../terms/" lang="en" hreflang="en">English</a></span>
   </div>
 </footer>
 </body>

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Language: Chinese browsers see /zh/, all others the English pages. ?lang=zh or ?lang=en overrides and is remembered. DISABLED 2026-12-02 while the Chinese homepage is off: delete "return;" below to turn it back on. */(function(H){return;try{if(H.indexOf(location.hostname)<0)return;var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')localStorage.setItem('aelaa-lang',q);var p=localStorage.getItem('aelaa-lang');var zh=p?p==='zh':/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');var path=location.pathname,inZh=path.indexOf('/zh/')===0||path==='/zh',rest=location.search+location.hash;if(zh&&!inZh)location.replace('/zh'+path+rest);else if(!zh&&inZh)location.replace((path.slice(3)||'/')+rest);}catch(e){}})(['aelaa.org','www.aelaa.org']);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AELAA | Alliance of Educators for Learning, Assessment &amp; Accreditation</title>
 <meta name="description" content="The Alliance of Educators for Learning, Assessment & Accreditation. Empowering educators together. Membership from $39 a year includes the AELAA Grader for bubble-sheet exams; try it free for one week.">
+<link rel="alternate" hreflang="zh-CN" href="https://aelaa.org/zh/">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-b
 nav{display:flex;gap:18px;flex-wrap:wrap;font:600 15px/1 var(--display)}
 nav a{color:var(--ink);text-decoration:none}
 nav a:hover{color:var(--blue)}
+.lang-switch{border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 @media (max-width:720px){.brand small{display:none}nav{gap:14px;font-size:14px}}
 
 /* hero */
@@ -136,6 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="accreditation/">Accreditation</a>
       <a href="#membership">Membership</a>
       <a href="#contact">Contact</a>
+      <a class="lang-switch" href="zh/" lang="zh-CN" hreflang="zh-CN">中文</a>
     </nav>
   </div>
 </header>
