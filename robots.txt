@@ -1,5 +1,73 @@
+# AELAA (aelaa.org and its apps). Automated scraping, copying or AI training
+# on AELAA content is not permitted: https://aelaa.org/terms/ (Chinese: https://aelaa.org/zh/terms/)
+#
+# AI training crawlers, AI agents, site copiers and SEO scrapers: no access.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GoogleOther-Image
+User-agent: GoogleOther-Video
+User-agent: Google-CloudVertexBot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: omgili
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: YouBot
+User-agent: Timpibot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PetalBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Kangaroo Bot
+User-agent: Webzio-Extended
+User-agent: img2dataset
+User-agent: ICC-Crawler
+User-agent: Sidetrade indexer bot
+User-agent: FriendlyCrawler
+User-agent: iaskspider/2.0
+User-agent: Brightbot 1.0
+User-agent: VelenPublicWebCrawler
+User-agent: Scrapy
+User-agent: HTTrack
+User-agent: SiteSucker
+User-agent: WebCopier
+User-agent: Offline Explorer
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: magpie-crawler
+User-agent: TurnitinBot
+User-agent: ISSCyberRiskCrawler
+User-agent: QualifiedBot
+User-agent: Quora-Bot
+User-agent: NovaAct
+User-agent: Devin
+Disallow: /
+
+# Search engines may index the public pages only.
 User-agent: *
 Disallow: /accreditation/
 Disallow: /depository/
-
-# Automated scraping or copying of AELAA content is not permitted. See https://aelaa.org/terms/
+Disallow: /zh/accreditation/
