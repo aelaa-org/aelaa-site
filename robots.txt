@@ -70,9 +70,12 @@ User-agent: PerplexityBot
 Disallow: /accreditation/
 Disallow: /depository/
 Disallow: /zh/accreditation/
+Disallow: /college-finder/
 
 # Search engines may index the public pages only.
 User-agent: *
 Disallow: /accreditation/
 Disallow: /depository/
 Disallow: /zh/accreditation/
+Disallow: /college-finder/data.json
+Disallow: /college-finder/i18n.js

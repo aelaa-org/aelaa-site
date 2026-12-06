@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Finder | AELAA</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<meta name="robots" content="noarchive, noai, noimageai">
+<meta name="description" content="Search colleges and universities worldwide. Automated access and scraping are prohibited by the Terms of Use.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference directory people search and compare in
+   IDEA the registrar's index of every campus, with a pennant-crimson cover band
+   PICTURE a dot map where every campus is a point; the ones matching your search light up
+   COLOUR white ground, ink, collegiate crimson band and dots, quiet grey for non-matches
+   TYPE Libre Franklin 800 display + Libre Franklin text
+   LAYOUT crimson band with title and search across the top; filters left, map and results right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121013);--ink:light-dark(#16141a,#efeaec);--mute:light-dark(#5d5a63,#a9a3a8);--line:light-dark(#e3e0e4,#2e2a2f);--panel:light-dark(#f7f5f6,#1b181c);--red:light-dark(#9b1c31,#ff7d92);--band:light-dark(#9b1c31,#5a1020);--dot:light-dark(#d4d0d5,#3a3539)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.band{padding:clamp(22px,3.4vw,44px) max(4vw,16px)}
+header{background:var(--band);color:#fff}
+header .in{max-width:1300px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end}
+.util{grid-column:1/-1;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;margin-top:-8px}
+.util select{width:auto;min-height:36px;padding:4px 8px;background:transparent;color:#fff;border-color:#fff8}
+.util select option{color:#16141a;background:#fff}
+.util a{color:#fff;font-weight:600}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:#f6dfe3;max-width:62ch}
+.big{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;text-align:end;white-space:nowrap}
+.big small{display:block;font-size:14px;font-weight:500;color:#f6dfe3;margin-top:4px}
+#q{grid-column:1/-1;margin-top:14px;width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:8px;border:0;background:#fff;color:#16141a}
+#q:focus{outline:3px solid #ffd2da;outline-offset:2px}
+main{max-width:1300px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px}
+aside{display:grid;gap:14px;align-content:start}
+aside summary{display:none}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+select,input[type=number]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.val{float:inline-end;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:inline-flex;align-items:center;gap:6px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:0;cursor:pointer;min-height:40px}
+.chk input{accent-color:var(--red);margin:0}
+.chk label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--red)}button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.fig{position:relative;height:clamp(220px,26vw,330px);background:var(--panel);border-radius:10px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 2px 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:-1px}
+.legend i.g{background:var(--dot)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bar b{font-size:18px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;font-weight:600;color:var(--mute);padding:8px 8px;border-bottom:2px solid var(--ink);cursor:pointer;white-space:nowrap;user-select:none}
+th.n,td.n{text-align:end}th[aria-sort]::after{content:" ↓"}th[aria-sort=ascending]::after{content:" ↑"}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
+.nm{font-weight:600}.sub{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-block:2px 0;margin-inline:0 4px;color:var(--mute)}
+.pg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;color:var(--mute)}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:12px;padding:0;width:min(720px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#0007}
+.dh{background:var(--band);color:#fff;padding:20px 22px}
+.dh h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.01em}
+.dh p{margin:4px 0 0;color:#f6dfe3}
+.db{padding:18px 22px 22px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px 18px;margin:0 0 18px}
+.kv div{border-top:1px solid var(--line);padding-top:6px}
+.kv dt{font-size:13px;color:var(--mute)}.kv dd{margin:0;font-weight:600;font-size:18px;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--red)}
+.x{float:inline-end;background:transparent;color:#fff;border-color:#fff6}
+.note{font-size:13px;color:var(--mute);margin-top:28px;line-height:1.5}
+.legal{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#load{padding:60px 16px;text-align:center;color:var(--mute)}
+#gate{width:min(460px,94vw)}
+.hold{position:relative;overflow:hidden;width:100%;min-height:56px;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--red) 28%,transparent);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .hold::before{transform-origin:right}
+.hold.on::before{transform:scaleX(1);transition:transform 1.6s linear}
+.hold span{position:relative}
+#tdlg .db{max-height:70vh;overflow:auto}
+#tdlg h3{font-size:16px;margin:18px 0 4px}
+#tdlg p,#tdlg li{font-size:15px}
+.sum{background:var(--panel);border-radius:8px;padding:10px 14px;font-weight:600}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{order:2}aside summary{display:block;font-weight:600;cursor:pointer;padding:12px 0;min-height:44px}#fw:not([open])>:not(summary){display:none}}
+@media(min-width:861px){#fw>summary{display:none}}
+@media(max-width:600px){header .in{grid-template-columns:minmax(0,1fr)}.util{justify-content:flex-start;margin-top:0}.big{text-align:start}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.stack td:first-child{display:block}.stack td:first-child::before{content:none}}
+@media(prefers-reduced-motion:no-preference){tbody tr{transition:background .15s}}
+</style></head><body>
+<style>
+.grp{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:14px}
+.grp>h3{margin:0;font-size:15px;font-weight:800}
+.grp>h3 span{font-weight:500;color:var(--mute);font-size:13px}
+.chk.one label{border:0;padding:0;min-height:44px;background:none!important}
+.loc{font-size:15px;color:var(--mute)}
+@media(min-width:601px){#tb td:first-child{min-width:240px}}
+.db h3{margin:4px 0 10px;font-size:16px;font-weight:800}
+</style>
+<header class="band"><div class="in">
+<div class="util"><a href="../" style="margin-inline-end:auto">← AELAA</a><label for="lg" class="vh" data-i18n="lang">Language</label><span aria-hidden="true">🌐</span><select id="lg"></select><a href="#terms" data-i18n="terms">Terms of Use</a></div>
+<div><h1 id="h1">Colleges and universities in 216 countries and territories</h1><p data-i18n="intro"></p></div>
+<div class="big" id="cnt"><span id="cntn">Loading</span><small data-i18n="match">schools match</small></div>
+<input id="q" type="search" data-i18n-ph="ph" data-i18n-aria="searchLabel" autocomplete="off">
+</div></header>
+<main>
+<aside><details id="fw" open><summary data-i18n="filters">Filters</summary>
+<div><label for="co" data-i18n="country"></label><select id="co"><option value=""></option></select></div>
+<div><label for="st" data-i18n="region"></label><select id="st"><option value=""></option></select></div>
+<div><label for="kd" data-i18n="kind"></label><select id="kd"><option value="" data-i18n="any"></option><option value="University" data-i18n="k_University"></option><option value="College" data-i18n="k_College"></option><option value="Technical & vocational" data-i18n="k_Technical & vocational"></option><option value="Business school" data-i18n="k_Business school"></option><option value="Arts & music" data-i18n="k_Arts & music"></option><option value="Other higher education" data-i18n="k_Other higher education"></option></select></div>
+<div><label for="ct" data-i18n="control"></label><select id="ct"><option value="" data-i18n="any"></option><option value="1" data-i18n="public"></option><option value="2" data-i18n="private"></option><option value="3" data-i18n="forprofitUS"></option></select></div>
+<div><label for="sz" data-i18n="students"></label><select id="sz"><option value="" data-i18n="anySize"></option><option value="0-1999" data-i18n="small"></option><option value="2000-14999" data-i18n="medium"></option><option value="15000-1e9" data-i18n="large"></option></select></div>
+<div class="chk one"><label><input type="checkbox" id="pt"><span data-i18n="parts"></span></label></div>
+<div class="chk one"><label><input type="checkbox" id="lro"><span data-i18n="lrOnly"></span></label></div>
+<div class="grp"><h3><span data-i18n="usOnly" style="font:inherit;color:inherit"></span> <span data-i18n="usOnlyNote"></span></h3>
+<div><label for="lv" data-i18n="awards"></label><select id="lv"><option value="" data-i18n="any"></option><option value="3" data-i18n="bach"></option><option value="2" data-i18n="assoc"></option><option value="1" data-i18n="cert"></option><option value="4" data-i18n="grad"></option></select></div>
+<div><label for="se" data-i18n="setting"></label><select id="se"><option value="" data-i18n="any"></option><option value="City" data-i18n="s_City"></option><option value="Suburb" data-i18n="s_Suburb"></option><option value="Town" data-i18n="s_Town"></option><option value="Rural" data-i18n="s_Rural"></option></select></div>
+<div><label for="ad"><span data-i18n="admUpTo"></span> <span class="val" id="adv"></span></label><input id="ad" type="range" min="5" max="100" step="5" value="100"></div>
+<div><label for="np"><span data-i18n="priceUpTo"></span> <span class="val" id="npv"></span></label><input id="np" type="range" min="5000" max="60000" step="2500" value="60000"></div>
+<div><label for="gr"><span data-i18n="gradAtLeast"></span> <span class="val" id="grv"></span></label><input id="gr" type="range" min="0" max="95" step="5" value="0"></div>
+<div><label data-i18n="focus"></label><div class="chk">
+<label><input type="checkbox" id="f_hbcu"><span data-i18n="hbcu"></span></label><label><input type="checkbox" id="f_hsi"><span data-i18n="hsi"></span></label><label><input type="checkbox" id="f_tribal"><span data-i18n="tribal"></span></label><label><input type="checkbox" id="f_women"><span data-i18n="women"></span></label><label><input type="checkbox" id="f_religious"><span data-i18n="religious"></span></label><label><input type="checkbox" id="f_online"><span data-i18n="online"></span></label></div></div>
+</div>
+<button id="reset" type="button" data-i18n="reset"></button>
+</details></aside>
+<section>
+<div class="fig"><canvas id="map" data-i18n-aria="mapLabel"></canvas></div>
+<div class="legend"><span><i></i><span data-i18n="lgMatch"></span></span><span><i class="g"></i><span data-i18n="lgOther"></span></span><span data-i18n="lgCity"></span></div>
+<div class="bar"><b id="sum"></b><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="so" data-i18n-aria="sortBy" style="width:auto"><option value="name" data-i18n="sort_name"></option><option value="kind" data-i18n="sort_kind"></option><option value="students-" data-i18n="sort_students"></option><option value="lr_rank" data-i18n="sort_lr"></option><option value="lr_irank" data-i18n="sort_lri"></option><option value="founded" data-i18n="sort_founded"></option><option value="adm" data-i18n="sort_adm"></option><option value="net_price" data-i18n="sort_price"></option><option value="grad-" data-i18n="sort_grad"></option><option value="earnings-" data-i18n="sort_earn"></option><option value="debt" data-i18n="sort_debt"></option></select><button id="copy" type="button" data-i18n="copy"></button></div></div>
+<div id="load"></div>
+<div class="scroll"><table class="stack" id="tb" hidden><thead><tr><th data-k="name" data-i18n="th_school"></th><th data-k="kind" data-i18n="th_type"></th><th class="n" data-k="students-" data-i18n="th_students"></th><th class="n" data-k="lr_rank" data-i18n="th_lr"></th><th class="n" data-k="founded" data-i18n="th_founded"></th><th class="n" data-k="adm" data-i18n="th_adm"></th><th class="n" data-k="net_price" data-i18n="th_price"></th><th class="n" data-k="grad-" data-i18n="th_grad"></th><th class="n" data-k="earnings-" data-i18n="th_earn"></th></tr></thead><tbody></tbody></table></div>
+<div class="pg"><button id="prev" type="button" data-i18n="prev"></button><span id="pgi"></span><button id="next" type="button" data-i18n="next"></button></div>
+<p class="note" data-i18n="note"></p>
+<p class="note" id="lrnote"></p>
+<p class="legal"><b data-i18n="noScrape"></b> <a href="#terms" data-i18n="terms"></a></p>
+</section></main>
+<dialog id="dlg"></dialog>
+
+<dialog id="gate" aria-labelledby="gt"><div class="dh"><h2 id="gt" data-i18n="gateTitle"></h2></div><div class="db">
+<p data-i18n="gateBody"></p>
+<button id="hold" class="hold" type="button"><span id="holdt" data-i18n="gateHold"></span></button>
+<p class="sub"><a href="#terms" data-i18n="gateAgree"></a></p>
+</div></dialog>
+
+<dialog id="tdlg" aria-labelledby="tt"><div class="dh"><button class="x" type="button" id="tx" data-i18n="close"></button><h2 id="tt" data-i18n="terms"></h2></div><div class="db">
+<p class="sum" id="tsum" hidden></p>
+<div lang="en" dir="ltr">
+<p><b>Terms of Use</b> · Effective December 6, 2026</p>
+<p>These terms govern your use of College Finder (the "Site"), including the search page, the directory data it loads and any copy of either. By opening or using the Site you agree to them. If you do not agree, do not use the Site.</p>
+<h3>1. What you may do</h3>
+<p>You may use the Site in a web browser, operated by a person, to look up and compare schools for your own personal, educational or non-commercial purposes. You may copy a reasonable number of results for those purposes, for example with the "Copy results as CSV" button.</p>
+<h3>2. Automated access and scraping are prohibited</h3>
+<p>You may not, and may not help or allow anyone else to:</p>
+<ul>
+<li>use any robot, spider, crawler, scraper, headless browser, script, browser automation tool or other automated means to access, query, copy, index or collect any part of the Site or its data;</li>
+<li>download, request or copy the Site's data files (including <code>data.json</code>) other than through the normal operation of the page in a browser, or copy the directory in bulk or systematically;</li>
+<li>bypass, disable or interfere with the Site's human check, rate limits, <code>robots.txt</code> rules or any other measure that limits access;</li>
+<li>use the Site or its content to train, fine-tune or evaluate a machine-learning or AI model, or to build a dataset;</li>
+<li>republish, sell, license or redistribute the directory or a substantial part of it, or build a competing directory from it;</li>
+<li>place an unreasonable load on the Site or its hosting, or disguise the origin of your requests.</li>
+</ul>
+<h3>3. Underlying public data</h3>
+<p>The directory is compiled from public sources: the US Department of Education College Scorecard, the Research Organization Registry (ROR), Wikidata and the CWTS Leiden Ranking Open Edition. These terms do not restrict any right you have to obtain that data directly from those sources under their own terms. They govern your use of this Site and this compilation.</p>
+<h3>4. No warranty</h3>
+<p>The Site is provided "as is", without warranties of any kind. Figures come from third parties, may be out of date or incomplete, and should be checked with the school before you rely on them. To the extent the law allows, the operator of the Site is not liable for any loss arising from your use of it.</p>
+<h3>5. Third-party sites</h3>
+<p>Links to school websites, Niche, US News, QS, Times Higher Education, the Leiden Ranking, College Scorecard, College Navigator and ROR lead to sites the operator does not control. Your use of them is governed by their own terms.</p>
+<h3>6. Enforcement and changes</h3>
+<p>The operator may block, limit or end access by anyone who appears to break these terms, and may take further action where the law allows. The operator may update these terms; the version on this page applies from its effective date. Translations of the interface are provided for convenience; if a translation differs from this English text, the English text governs.</p>
+</div>
+</div></dialog>
+
+<script src="i18n.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- Language ---------- */
+const L=window.I18N,EN=L.en;
+let lang='en',NF,UF,PF,DN,CN={},CNq={};
+const T=(k,v)=>{let s=(L[lang]&&L[lang][k]!=null&&L[lang][k]!=='')?L[lang][k]:(EN[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+function pickLang(){
+ const u=new URLSearchParams(location.search).get('lang');if(u&&L[u])return u;
+ try{const s=localStorage.getItem('cf_lang');if(s&&L[s])return s}catch(e){}
+ for(const l of navigator.languages||[navigator.language||'en']){const b=String(l).toLowerCase().split('-')[0];if(L[b])return b}
+ return 'en';
+}
+const fmt=n=>n==null?'—':NF.format(n);
+const usd=n=>n==null?'—':UF.format(n);
+const pct=n=>n==null?'—':PF.format(n);
+const kindT=k=>k?T('k_'+k):'';
+const cname=r=>CN[r.cc]||r.country;
+function setLang(l){
+ lang=l;const d=L[l]._dir||'ltr';document.documentElement.lang=l=='zh'?'zh-Hans':l;document.documentElement.dir=d;
+ NF=new Intl.NumberFormat(l);UF=new Intl.NumberFormat(l,{style:'currency',currency:'USD',maximumFractionDigits:0});PF=new Intl.NumberFormat(l,{style:'percent',maximumFractionDigits:0});
+ try{DN=new Intl.DisplayNames([l],{type:'region'})}catch(e){DN=null}
+ for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=T(e.dataset.i18n);
+ for(const e of document.querySelectorAll('[data-i18n-ph]'))e.placeholder=T(e.dataset.i18nPh);
+ for(const e of document.querySelectorAll('[data-i18n-aria]'))e.setAttribute('aria-label',T(e.dataset.i18nAria));
+ $('tsum').hidden=!T('termsSummary')||l=='en';$('tsum').textContent=l=='en'?'':T('termsSummary');
+ $('lg').value=l;
+ $('lrnote').textContent=META.lr_period?T('lrNote',{p:META.lr_period}):'';
+ if(D.length){buildCountries();labels();render();if(dlg.open&&curId)show(curId)}
+ else{$('h1').textContent=T('title',{n:fmt(216)});$('cntn').textContent=T('loading');$('load').textContent=T('loadingDir');labels()}
+}
+$('lg').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}" lang="${k}">${esc(v._name)}</option>`).join('');
+$('lg').addEventListener('change',()=>{try{localStorage.setItem('cf_lang',$('lg').value)}catch(e){}setLang($('lg').value)});
+
+/* ---------- Bot protection ----------
+   A static page can't stop a determined scraper on its own: this discourages casual automation.
+   1. Browsers that report automation (navigator.webdriver, headless or bot user agents) must pass a press-and-hold check before the data loads.
+   2. Anyone acting faster than a person browses (paging, opening profiles, changing filters, copying) is paused for the same check. */
+const AUTO=/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|WebDriver|Cypress|Nightmare|SlimerJS|\bbot\b|bot\/|crawl|spider|scrap|python|curl|wget|httpclient|Go-http|axios|node-fetch|okhttp|libwww|java\//i;
+const suspect=()=>{try{return navigator.webdriver===true||AUTO.test(navigator.userAgent)||!navigator.languages||navigator.languages.length===0}catch(e){return true}};
+const gate=$('gate'),hold=$('hold');let hits=[],holdT=0,waiters=[];
+function challenge(){if(!gate.open){if(dlg.open)dlg.close();gate.showModal()}return new Promise(r=>waiters.push(r))}
+function allow(w=1){
+ if(gate.open)return false;
+ const now=Date.now();for(let i=0;i<w;i++)hits.push(now);hits=hits.filter(t=>now-t<60000);
+ if(hits.filter(t=>now-t<10000).length>25||hits.length>90){challenge();return false}
+ return true;
+}
+function holdStart(e){
+ if(!e.isTrusted||holdT)return;
+ if(e.type=='keydown'){if(e.repeat||!(e.key==' '||e.key=='Enter'))return;e.preventDefault()}
+ hold.classList.add('on');$('holdt').textContent=T('gateHolding');holdT=setTimeout(passed,1600);
+}
+function holdStop(){clearTimeout(holdT);holdT=0;hold.classList.remove('on');$('holdt').textContent=T('gateHold')}
+function passed(){holdT=0;hold.classList.remove('on');$('holdt').textContent=T('gateHold');SS.set('cf_ok','1');hits=[];gate.close();const w=waiters;waiters=[];w.forEach(f=>f())}
+hold.addEventListener('pointerdown',holdStart);hold.addEventListener('keydown',holdStart);
+for(const ev of ['pointerup','pointerleave','pointercancel','keyup','blur'])hold.addEventListener(ev,holdStop);
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+gate.addEventListener('cancel',e=>e.preventDefault());
+
+/* ---------- Terms ---------- */
+const tdlg=$('tdlg');
+const openTerms=()=>{if(!tdlg.open)tdlg.showModal()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#terms"]');if(a){e.preventDefault();openTerms()}});
+$('tx').onclick=()=>tdlg.close();tdlg.addEventListener('click',e=>{if(e.target==tdlg)tdlg.close()});
+
+/* ---------- Directory ---------- */
+let D=[],F=[],page=0,sortK='name',curId=null,META={};const PER=50;
+const st=$('st'),co=$('co'),dlg=$('dlg');
+const ctl=r=>r.control==1?T('c_public'):r.control==3?T('c_forprofit'):r.control==2?(r.cc=='US'?T('c_nonprofit'):T('c_private')):'';
+const ids=['q','co','st','kd','ct','sz','pt','lro','lv','se','ad','np','gr','so','f_hbcu','f_hsi','f_tribal','f_women','f_religious','f_online'];
+const usOnly=()=>$('lv').value||$('se').value||+$('ad').value<100||+$('np').value<60000||+$('gr').value>0||['hbcu','hsi','tribal','women','religious','online'].some(k=>$('f_'+k).checked);
+const save=()=>{try{const o={};for(const i of ids){const e=$(i);o[i]=e.type=='checkbox'?e.checked:e.value}localStorage.setItem('cf2',JSON.stringify(o))}catch(e){}};
+const restore=()=>{try{const o=JSON.parse(localStorage.getItem('cf2')||'{}');if(o.co!=null){co.value=o.co;fillRegions()}for(const i in o){const e=$(i);if(!e||i=='co')continue;if(e.type=='checkbox')e.checked=o[i];else e.value=o[i]}}catch(e){}};
+const labels=()=>{$('adv').textContent=+$('ad').value>=100?T('anyVal'):pct(+$('ad').value/100);$('npv').textContent=+$('np').value>=60000?T('anyVal'):usd(+$('np').value);$('grv').textContent=+$('gr').value<=0?T('anyVal'):pct(+$('gr').value/100)};
+function buildCountries(){
+ const cs={};for(const r of D)cs[r.cc]=r.country;
+ CN={};CNq={};for(const c in cs){let n=null;try{n=DN&&DN.of(c)}catch(e){}CN[c]=n&&n!=c?n:cs[c];CNq[c]=(CN[c]+' '+cs[c]).toLowerCase()}
+ const n=Object.keys(cs).length,cnt={};for(const r of D)cnt[r.cc]=(cnt[r.cc]||0)+1;
+ $('h1').textContent=T('title',{n:fmt(n)});
+ const v=co.value;
+ co.innerHTML=`<option value="">${esc(T('allNCountries',{n:fmt(n)}))}</option>`+Object.keys(cs).sort((a,b)=>CN[a].localeCompare(CN[b],lang)).map(c=>`<option value="${esc(c)}">${esc(CN[c])} (${fmt(cnt[c])})</option>`).join('');
+ co.value=v;
+ st.options[0].textContent=T('all');
+}
+function fillRegions(){
+ const c=co.value,set=[...new Set(D.filter(r=>r.cc==c&&r.state).map(r=>r.state))].sort((a,b)=>a.localeCompare(b));
+ st.innerHTML=`<option value="">${esc(T('all'))}</option>`+set.map(s=>`<option>${esc(s)}</option>`).join('');st.disabled=!c;
+}
+function apply(){
+ labels();
+ const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const c=co.value,s=st.value,k=$('kd').value,ct=+$('ct').value,l=+$('lv').value,se=$('se').value,[a,b]=($('sz').value||'0-1e12').split('-').map(Number);
+ const ad=+$('ad').value/100,np=+$('np').value,gr=+$('gr').value/100,parts=$('pt').checked,lro=$('lro').checked,us=usOnly();
+ const fl=['hbcu','hsi','tribal','women','religious','online'].filter(x=>$('f_'+x).checked);
+ F=D.filter(r=>(!c||r.cc==c)&&(!s||r.state==s)&&(!k||r.kind==k)&&(!ct||r.control==ct)&&(parts||!r.part_of||r.lr_rank!=null)&&(!lro||r.lr_rank!=null)&&(!us||r.cc=='US')
+  &&(!l||r.level==l)&&(!se||r.setting==se)&&(!$('sz').value||(r.students!=null&&r.students>=a&&r.students<=b))
+  &&(ad>=1||(r.adm!=null&&r.adm<=ad))&&(np>=60000||(r.net_price!=null&&r.net_price<=np))&&(gr<=0||(r.grad!=null&&r.grad>=gr))
+  &&fl.every(x=>r[x])&&q.every(w=>r._s.includes(w)||CNq[r.cc].includes(w)));
+ sortK=$('so').value;sortF();page=0;render();drawMap();save();
+}
+function sortF(){
+ const desc=sortK.endsWith('-'),k=sortK.replace('-','');
+ const kc={};if(k=='kind')for(const r of F)kc[r.kind]??=kindT(r.kind);
+ F.sort((x,y)=>{if(k=='name'){return x._n<y._n?-1:x._n>y._n?1:0}if(k=='kind')return kc[x.kind].localeCompare(kc[y.kind],lang)||(x._n<y._n?-1:1);const u=x[k],v=y[k];if(u==null)return v==null?0:1;if(v==null)return -1;return desc?v-u:u-v});
+ for(const th of document.querySelectorAll('th'))th.dataset.k==sortK?th.setAttribute('aria-sort',desc?'descending':'ascending'):th.removeAttribute('aria-sort');
+}
+const where=r=>[r.city,r.cc=='US'?r.state:'',cname(r)].filter(Boolean).map(esc).join(', ');
+function render(){
+ $('cntn').textContent=fmt(F.length);
+ $('sum').textContent=F.length?T(F.length==1?'schools1':'schoolsN',{n:fmt(F.length)})+(usOnly()?T('usNote'):''):T('none');
+ const n=Math.max(1,Math.ceil(F.length/PER));page=Math.min(page,n-1);
+ const rows=F.slice(page*PER,page*PER+PER),Lb=k=>esc(T(k));
+ $('tb').tBodies[0].innerHTML=rows.length?rows.map(r=>`<tr tabindex="0" data-i="${esc(r.id)}"><td><div class="nm" dir="auto">${esc(r.name)}</div>${r.local?`<div class="loc" dir="auto">${esc(r.local)}</div>`:''}<div class="sub">${where(r)}${r.part_of?' · '+Lb('partOf')+' '+esc(r.part_of):''}${r.hbcu?' · HBCU':''}${r.online?' · '+Lb('tag_online'):''}</div></td><td data-l="${Lb('th_type')}">${esc(kindT(r.kind))}${ctl(r)?'<div class="sub">'+esc(ctl(r))+'</div>':''}</td><td class="n" data-l="${Lb('th_students')}">${fmt(r.students)}</td><td class="n" data-l="${Lb('th_lr')}">${r.lr_rank!=null?fmt(r.lr_rank):'—'}</td><td class="n" data-l="${Lb('th_founded')}">${r.founded??'—'}</td><td class="n" data-l="${Lb('th_adm')}">${pct(r.adm)}</td><td class="n" data-l="${Lb('th_price')}">${usd(r.net_price)}</td><td class="n" data-l="${Lb('th_grad')}">${pct(r.grad)}</td><td class="n" data-l="${Lb('th_earn')}">${usd(r.earnings)}</td></tr>`).join(''):`<tr><td colspan="9" class="empty">${Lb('emptyRow')}</td></tr>`;
+ $('pgi').textContent=T('page',{p:fmt(page+1),n:fmt(n)});$('prev').disabled=page==0;$('next').disabled=page>=n-1;
+}
+const cv=$('map');
+const qt=(arr,p)=>arr[Math.min(arr.length-1,Math.max(0,Math.floor(p*(arr.length-1))))];
+function bounds(rows){
+ const xs=rows.filter(r=>r.lat!=null).map(r=>r.lon).sort((a,b)=>a-b),ys=rows.filter(r=>r.lat!=null).map(r=>r.lat).sort((a,b)=>a-b);
+ if(!xs.length)return[-180,180,-60,75];
+ let x0=qt(xs,.02),x1=qt(xs,.98),y0=qt(ys,.02),y1=qt(ys,.98);const px=Math.max(2,(x1-x0)*.08),py=Math.max(1.5,(y1-y0)*.08);
+ return[x0-px,x1+px,y0-py,y1+py];
+}
+function drawMap(){
+ const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!D.length)return;
+ cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ const tmp=document.createElement('i');document.body.append(tmp);tmp.style.color='var(--dot)';const grey=getComputedStyle(tmp).color;tmp.style.color='var(--red)';const red=getComputedStyle(tmp).color;tmp.remove();
+ const c=co.value,[x0,x1,y0,y1]=c?bounds(D.filter(r=>r.cc==c)):[-170,180,-50,72];
+ const k=Math.cos(((y0+y1)/2)*Math.PI/180),sc=Math.min((W-24)/((x1-x0)*k),(H-24)/(y1-y0)),ox=(W-(x1-x0)*k*sc)/2,oy=(H-(y1-y0)*sc)/2;
+ const P=r=>[ox+(r.lon-x0)*k*sc,oy+(y1-r.lat)*sc],inb=r=>r.lat!=null&&r.lon>=x0&&r.lon<=x1&&r.lat>=y0&&r.lat<=y1;
+ g.fillStyle=grey;for(const r of D)if(inb(r)){const[x,y]=P(r);g.fillRect(x-1,y-1,2,2)}
+ const rad=W<520?1.4:1.8;g.fillStyle=red;g.globalAlpha=F.length>2000?.55:.85;
+ for(const r of F)if(inb(r)){const[x,y]=P(r);g.beginPath();g.arc(x,y,F.length<200?rad+1.4:rad,0,7);g.fill()}
+ g.globalAlpha=1;
+}
+const mapObs=new ResizeObserver(drawMap);mapObs.observe(cv);
+function show(id){
+ const r=D.find(x=>x.id==id);if(!r)return;curId=id;
+ const nq=encodeURIComponent(`"${r.name}"`),us=r.cc=='US';
+ const kv=us?[[T('type'),ctl(r)],[T('awards'),T('lv'+(r.level??0))],[T('highdeg'),T('hd'+(r.highdeg??0))],[T('setting'),r.setting?T('s_'+r.setting):'—'],[T('undergrads'),fmt(r.students)],[T('admRate'),pct(r.adm)],[T('sat'),fmt(r.sat)],[T('act'),r.act25?r.act25+'–'+r.act75:'—'],[T('tuitIn'),usd(r.tuit_in)],[T('tuitOut'),usd(r.tuit_out)],[T('netPrice'),usd(r.net_price)],[T('pell'),pct(r.pell)],[T('gradRate'),pct(r.grad)],[T('retention'),pct(r.retention)],[T('earnings'),usd(r.earnings)],[T('debt'),usd(r.debt)]]
+  :[[T('country'),cname(r)],[T('regionK'),r.state||'—'],[T('kind'),kindT(r.kind)],[T('control'),ctl(r)||T('notRecorded')],[T('students'),fmt(r.students)],[T('th_founded'),r.founded??'—']];
+ const tags=[r.hbcu&&T('tag_hbcu'),r.hsi&&T('tag_hsi'),r.tribal&&T('tag_tribal'),r.women&&T('tag_women'),r.men&&T('tag_men'),r.religious&&T('tag_rel'),r.online&&T('tag_online')].filter(Boolean);
+ const A=(h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+ const links=[r.url&&A(r.url,T('l_site')),A('https://www.google.com/search?q=site%3Aniche.com+'+nq,T('l_niche')),A('https://www.google.com/search?q=site%3Ausnews.com+'+nq,T('l_usnews')),A('https://www.google.com/search?q=site%3Atopuniversities.com+'+nq,T('l_qs')),A('https://www.google.com/search?q=site%3Atimeshighereducation.com+'+nq,T('l_the')),r.lr_rank!=null&&A('https://open.leidenranking.com/',T('l_leiden')),
+  us?A('https://collegescorecard.ed.gov/school/?'+r.id,T('l_scorecard')):A('https://ror.org/'+r.id,T('l_ror')),us&&A('https://nces.ed.gov/collegenavigator/?id='+r.id,T('l_nav'))].filter(Boolean);
+ dlg.innerHTML=`<div class="dh"><button class="x" type="button" id="dx">${esc(T('close'))}</button><h2 dir="auto">${esc(r.name)}</h2>${r.local?`<p dir="auto">${esc(r.local)}</p>`:''}<p>${where(r)}${us&&r.zip?' '+esc(r.zip):''}${r.alias?' · '+esc(T('aka'))+' '+esc(r.alias):''}</p></div><div class="db">${r.part_of?`<p>${esc(T('partOf'))} <b>${esc(r.part_of)}</b></p>`:''}${tags.length?'<p>'+tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')+'</p>':''}<dl class="kv">${kv.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v??'—')}</dd></div>`).join('')}</dl>${r.lr_rank!=null?`<h3>${esc(T('lrHead'))}</h3><dl class="kv">${[[T('lrRank'),T('lrOf',{r:fmt(r.lr_rank),n:fmt(META.lr_n)})],[T('lrIRank'),T('lrOf',{r:fmt(r.lr_irank),n:fmt(META.lr_n)})],[T('lrPubs',{p:META.lr_period}),fmt(r.lr_p)],[T('lrTop10'),r.lr_top10==null?'—':new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:1}).format(r.lr_top10)],[T('lrOA'),pct(r.lr_oa)]].map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}<div class="links">${links.join('')}</div></div>`;
+ $('dx').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();
+}
+const open=id=>{if(allow(1))show(id)};
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr)open(tr.dataset.i)});
+$('tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-i]');if(tr&&(e.key=='Enter'||e.key==' ')){e.preventDefault();open(tr.dataset.i)}});
+dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
+dlg.addEventListener('close',()=>{curId=null});
+for(const th of document.querySelectorAll('th'))th.onclick=()=>{if(!allow(1))return;$('so').value=th.dataset.k;apply()};
+let t;$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(apply,150)});
+co.addEventListener('change',()=>{if(!allow(1))return;fillRegions();apply()});
+for(const i of ids.slice(2))$(i).addEventListener(['ad','np','gr'].includes(i)?'input':'change',()=>{if(['ad','np','gr'].includes(i)||allow(1))apply()});
+const turn=d=>{if(!allow(1))return;page+=d;render();$('sum').scrollIntoView({block:'nearest'})};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('reset').onclick=()=>{for(const i of ids){const e=$(i);if(e.type=='checkbox')e.checked=false;else if(e.tagName=='SELECT')e.selectedIndex=0;else e.value=i=='ad'?100:i=='np'?60000:i=='gr'?0:''}fillRegions();apply()};
+$('copy').onclick=async()=>{if(!allow(5))return;const k=['name','local','city','state','country','kind','control','students','lr_rank','founded','adm','net_price','grad','earnings','url'];const qq=v=>/[",\n]/.test(v=String(v??''))?'"'+v.replace(/"/g,'""')+'"':v;
+ const txt=[k.join(',')].concat(F.map(r=>k.map(x=>qq(x=='control'?ctl(r):r[x])).join(','))).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('copy').textContent=T('copied',{n:fmt(F.length)})}catch(e){$('copy').textContent=T('copyBlocked')}setTimeout(()=>$('copy').textContent=T('copy'),2500)};
+
+function load(){
+ fetch('data.json',{cache:'no-cache'}).then(async res=>{
+  const rd=res.body.getReader();let got=0,parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent=`${T('loadingDir')} ${NF.format(+(got/1e6).toFixed(1))} MB`}
+  const j=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  META=j.meta||{};$('lrnote').textContent=META.lr_period?T('lrNote',{p:META.lr_period}):'';
+  D=j.rows.map(a=>{const o={};j.cols.forEach((c,i)=>o[c]=a[i]);o._n=o.name.toLowerCase();o._s=[o.name,o.local,o.alias,o.city,o.state,o.country].join(' ').toLowerCase();return o});
+  buildCountries();fillRegions();$('load').remove();$('tb').hidden=false;restore();apply();
+ }).catch(e=>{$('load').textContent=T('loadErr')});
+}
+
+setLang(pickLang());
+if(location.hash=='#terms')openTerms();
+(async()=>{if(!SS.get('cf_ok')&&suspect())await challenge();load()})();
+}
+</script>
+</body></html>
