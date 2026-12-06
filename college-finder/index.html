@@ -9,12 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a reference directory people search and compare in
-   IDEA the registrar's index of every campus, with a pennant-crimson cover band
+   IDEA the registrar's index of every campus, with an AELAA-blue cover band
    PICTURE a dot map where every campus is a point; the ones matching your search light up
-   COLOUR white ground, ink, collegiate crimson band and dots, quiet grey for non-matches
+   COLOUR white ground, ink, AELAA-blue band, crimson dots, quiet grey for non-matches
    TYPE Libre Franklin 800 display + Libre Franklin text
-   LAYOUT crimson band with title and search across the top; filters left, map and results right; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121013);--ink:light-dark(#16141a,#efeaec);--mute:light-dark(#5d5a63,#a9a3a8);--line:light-dark(#e3e0e4,#2e2a2f);--panel:light-dark(#f7f5f6,#1b181c);--red:light-dark(#9b1c31,#ff7d92);--band:light-dark(#9b1c31,#5a1020);--dot:light-dark(#d4d0d5,#3a3539)}
+   LAYOUT AELAA-blue band with title and search across the top; filters left, map and results right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121013);--ink:light-dark(#16141a,#efeaec);--mute:light-dark(#5d5a63,#a9a3a8);--line:light-dark(#e3e0e4,#2e2a2f);--panel:light-dark(#f7f5f6,#1b181c);--red:light-dark(#9b1c31,#ff7d92);--band:light-dark(#2347B8,#16307F);--dot:light-dark(#d4d0d5,#3a3539)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -29,11 +29,11 @@ header .in{max-width:1300px;margin:auto;display:grid;grid-template-columns:minma
 .util select option{color:#16141a;background:#fff}
 .util a{color:#fff;font-weight:600}
 h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-header p{margin:6px 0 0;color:#f6dfe3;max-width:62ch}
+header p{margin:6px 0 0;color:#DCE3F3;max-width:62ch}
 .big{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;text-align:end;white-space:nowrap}
-.big small{display:block;font-size:14px;font-weight:500;color:#f6dfe3;margin-top:4px}
+.big small{display:block;font-size:14px;font-weight:500;color:#DCE3F3;margin-top:4px}
 #q{grid-column:1/-1;margin-top:14px;width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:8px;border:0;background:#fff;color:#16141a}
-#q:focus{outline:3px solid #ffd2da;outline-offset:2px}
+#q:focus{outline:3px solid #9FB4FF;outline-offset:2px}
 main{max-width:1300px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px}
 aside{display:grid;gap:14px;align-content:start}
 aside summary{display:none}
@@ -69,7 +69,7 @@ dialog{border:0;border-radius:12px;padding:0;width:min(720px,94vw);max-height:90
 dialog::backdrop{background:#0007}
 .dh{background:var(--band);color:#fff;padding:20px 22px}
 .dh h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.01em}
-.dh p{margin:4px 0 0;color:#f6dfe3}
+.dh p{margin:4px 0 0;color:#DCE3F3}
 .db{padding:18px 22px 22px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px 18px;margin:0 0 18px}
 .kv div{border-top:1px solid var(--line);padding-top:6px}
