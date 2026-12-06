@@ -79,8 +79,8 @@ function show(mode,o){
   }
   if(mode==='message'){ h(o.title); para(o.text); back(); return; }
   if(mode==='notmember'){ h('不在会员名单中'); para(me.email+' 不在 AELAA 会员名单中。认证工具区供 AELAA 高级版会员使用（'+CONFIG.premium+'）。'); const j=el('p'); j.append(link('加入 AELAA',CONFIG.joinUrl)); p.append(j); outBtn(); return; }
-  if(mode==='expired'){ h('会员已到期'); para(me.email+' 的 AELAA 会员'+(me.paid_until?'已于 '+fmtDate(me.paid_until)+' 到期':'没有有效的付费截止日期')+'。请续费后使用认证工具区。'); const j=el('p'); j.append(link('在 aelaa.org 续费',CONFIG.joinUrl)); p.append(j); outBtn(); return; }
-  if(mode==='suspended'){ h('账户已暂停'); para('AELAA 已暂停 '+me.email+' 的使用权限。如需了解原因或恢复权限，请发邮件至 '+CONFIG.contactEmail+'。'); outBtn(); return; }
+  if(mode==='expired'){ h('会员已到期'); para(me.email+' 的 AELAA 会员'+(me.paid_until?'已于 '+fmtDate(me.paid_until)+' 到期':'尚无有效的付费会员期限')+'。请续费后使用认证工具区。'); const j=el('p'); j.append(link('在 aelaa.org 续费',CONFIG.joinUrl)); p.append(j); outBtn(); return; }
+  if(mode==='suspended'){ h('账户已暂停'); para('AELAA 已暂停 '+me.email+' 的使用权限。如需了解原因或申请恢复，请发邮件至 '+CONFIG.contactEmail+'。'); outBtn(); return; }
   if(mode==='nodonation'){
     h('需要高级版会员');
     const lvl={basic:'基础版',standard:'标准版'}[me.level], inst=me.instActive&&me.institution;
@@ -97,7 +97,7 @@ function show(mode,o){
     if(CONFIG.donateUrl){ const a=link('在 Zeffy 开通高级版',CONFIG.donateUrl); a.className='btn'; j.append(a); }
     else { j.append('如需付款，请发邮件至 ',el('b',null,CONFIG.contactEmail),'。'); }
     p.append(j);
-    if(CONFIG.donateUrl){ const t=el('p'); t.append(el('b',null,'结账时 Zeffy 会附加一笔给 Zeffy 本身（不是 AELAA）的可选小费；您可以把小费改为 $0，只支付会员费。')); p.append(t); }
+    if(CONFIG.donateUrl){ const t=el('p'); t.append(el('b',null,'结账时 Zeffy 会默认添加一笔付给 Zeffy 平台（而非 AELAA）的自愿小费；您可以将其改为 $0，只支付会员费。')); p.append(t); }
     para('请使用与您账户相同的邮箱（'+me.email+'）付款，以便与账户对应。','small');
     if(me.canAskPremium){
       const q=el('p'); q.append('还没决定？标准版会员可以向 AELAA 申请一周免费高级版。');
@@ -128,11 +128,11 @@ function show(mode,o){
 }
 function authError(e){
   const m=String(e&&e.message||e||'');
-  if(/Invalid login credentials/i.test(m)) return '邮箱和密码不匹配。请重试或重置密码。';
-  if(/Email not confirmed/i.test(m)) return '请先确认邮箱：打开创建账户时发送给您的链接。';
-  if(/rate limit|too many/i.test(m)) return '尝试次数过多。请等几分钟再试。';
+  if(/Invalid login credentials/i.test(m)) return '邮箱或密码错误，请重试或重置密码。';
+  if(/Email not confirmed/i.test(m)) return '请先验证邮箱：点击注册时发到您邮箱的验证链接。';
+  if(/rate limit|too many/i.test(m)) return '尝试次数过多，请几分钟后再试。';
   if(/password/i.test(m)) return '请设置更长、更难猜的密码（至少 8 个字符）。';
-  return '出现问题，请重试。';
+  return '出错了，请重试。';
 }
 async function signOut(){ try{ await sb.auth.signOut(); }catch(e){} location.reload(); }
 
@@ -161,7 +161,7 @@ async function check(user){
   }
   $('#gate').hidden=true;
   try{ await opts.onReady(sb,me,{signOut}); }
-  catch(err){ const m=String(err&&err.message||''); show('error',{err:/^(无法打开|该账户)/.test(m)?m:'出现问题，请重试。'}); }
+  catch(err){ const m=String(err&&err.message||''); show('error',{err:/^(无法打开|该账户)/.test(m)?m:'出错了，请重试。'}); }
 }
 
 // Copyright line and Terms of Use link at the bottom of every Accreditation page.
