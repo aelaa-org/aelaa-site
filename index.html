@@ -5,7 +5,7 @@
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AELAA | Alliance of Educators for Learning, Assessment &amp; Accreditation</title>
-<meta name="description" content="The Alliance of Educators for Learning, Assessment & Accreditation. Empowering educators together. Membership from $39 a year includes the AELAA Grader for bubble-sheet exams; try it free for one week.">
+<meta name="description" content="The Alliance of Educators for Learning, Assessment & Accreditation. Empowering educators together. Membership from $39 a year includes the AELAA Grader for bubble-sheet exams, and Standard adds AELAA Oral Exams; try it free for one week.">
 <link rel="alternate" hreflang="zh-CN" href="https://aelaa.org/zh/">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +87,10 @@ section.band{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:6
 .note{margin-top:16px;font-size:14.5px;color:#A9B5D0}
 @media (max-width:820px){.grader-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* oral exams */
+.oral .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.oral .oral-note{margin:0 0 28px;font-size:15px;color:var(--muted)}
+
 /* demo video */
 .demo-video{width:100%;max-width:960px;aspect-ratio:16/9;display:block;border-radius:10px;background:#000;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(35,71,184,.12)}
 .demo-foot{margin-top:14px;font-size:15px;color:var(--muted)}
@@ -133,8 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#grader">AELAA Grader</a>
-      <a href="#demo">Demo</a>
-      <a href="accreditation/">Accreditation</a>
+      <a href="https://exam.aelaa.org">AELAA Oral Exams</a>
       <a href="college-finder/" target="_blank" rel="noopener">College Finder</a>
       <a href="#membership">Membership</a>
       <a href="#contact">Contact</a>
@@ -152,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="actions">
           <a class="btn solid" href="#membership">Become a member</a>
           <a class="btn ghost" href="https://grader.aelaa.org">Open the AELAA Grader</a>
-          <span class="btn disabled" aria-disabled="true">AELAA Oral Exams <span class="soon">Coming soon</span></span>
+          <a class="btn ghost" href="https://exam.aelaa.org">Open AELAA Oral Exams</a>
         </div>
       </div>
       <div class="mark" aria-hidden="true"><img src="logo.png" alt=""></div>
@@ -191,7 +194,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="actions">
           <a class="btn solid" href="https://grader.aelaa.org">Open the AELAA Grader</a>
           <a class="btn ghost" href="#demo" style="color:#fff;border-color:#9FB4FF">Watch the 2-minute demo</a>
-          <span class="btn disabled" aria-disabled="true">AELAA Oral Exams <span class="soon">Coming soon</span></span>
         </div>
         <p class="note">Included in every AELAA membership, and free to try for one week. Sign in with the email on your membership. Answer sheets are read in your browser, so student names and scans never leave your computer.</p>
       </div>
@@ -222,6 +224,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section class="band oral" id="oral-exams">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Member benefit · Now open</span>
+        <h2>AELAA Oral Exams</h2>
+        <p>Give students a spoken exam with an AI examiner. Each student answers out loud in the browser, and you review the transcript and the proposed grades before anything is released.</p>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="https://exam.aelaa.org">Open AELAA Oral Exams</a>
+      </div>
+      <p class="oral-note">Voice only for now. Included in the Standard and Premium memberships; sign in with the email on your membership.</p>
+      <div class="trial">
+        <p><b>Institutional membership for AELAA Oral Exams: $70 per seat per year.</b> Each seat is a Standard membership, so it covers AELAA Oral Exams and the AELAA Grader. A school or department buys seats, and a manager there gives the seats to colleagues and moves them as people come and go. Each person keeps their own account and their own saved work. To set one up, email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20Oral%20Exams%20institutional%20membership">contactaelaa@gmail.com</a> with your institution’s name and number of seats.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="membership">
     <div class="wrap">
       <div class="head">
@@ -230,7 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p>Membership is open to educators, assessment staff and accreditation coordinators. Choose the level that covers the tools you need. Every level is a yearly fee, paid securely through Zeffy, and includes a community of colleagues working on the same problems.</p>
       </div>
       <div class="trial">
-        <p><b>Try it free for one week.</b> New to AELAA? Create an account on the AELAA Grader and use it free for seven days (AELAA Oral Exams <span class="soon">Coming soon</span>). Each email gets one trial. When the week ends, the account is paused until you pay for a membership with the same email.</p>
+        <p><b>Try it free for one week.</b> New to AELAA? Create an account on the AELAA Grader and use it free for seven days. Each email gets one trial. When the week ends, the account is paused until you pay for a membership with the same email.</p>
         <a class="btn ghost" href="https://grader.aelaa.org">Start your free week</a>
       </div>
       <p class="tip-note"><b>At checkout, Zeffy adds an optional tip for Zeffy itself (not AELAA); you can change the tip to $0 and pay only the membership fee.</b> All payments are final and non-refundable, so please use your free week to decide first (<a href="terms/#refunds">refund policy</a>).</p>
@@ -244,14 +263,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="tier">
           <span class="eyebrow">Standard</span>
           <p class="price">$75 <small>/ year</small></p>
-          <ul><li>AELAA Grader</li><li><span class="soon">Coming soon</span><br>AELAA Oral Exams</li></ul>
+          <ul><li>AELAA Grader</li><li><a href="https://exam.aelaa.org">AELAA Oral Exams</a> (voice only)</li></ul>
           <span class="btn disabled" aria-disabled="true">Join Standard</span>
         </div>
         <div class="tier">
           <span class="eyebrow">Premium</span>
-          <p class="price">$5,000 <small>first year</small></p>
-          <p class="price-note">then $500 / year</p>
-          <ul><li>AELAA Grader</li><li><span class="soon">Coming soon</span><br>AELAA Oral Exams</li><li><span class="soon">Coming soon</span><br><a href="accreditation/">Accreditation</a>: Curriculum Mapping, the CIR Report Builder and the AACSB Q&amp;A Depository</li></ul>
+          <p class="price">$500 <small>/ year</small></p>
+          <ul><li>AELAA Grader</li><li><a href="https://exam.aelaa.org">AELAA Oral Exams</a> (voice only)</li><li>$500 of seats for colleagues: Basic seats at $25 each and Standard seats at $50 each, in any mix (for example 20 Basic, 10 Standard, or 10 Basic and 5 Standard)</li></ul>
           <span class="btn disabled" aria-disabled="true">Join Premium</span>
         </div>
       </div>
@@ -264,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="wrap">
       <div class="trial">
-        <p><b>Institutional membership: $35 per seat per year at Basic, or $70 per seat per year at Standard.</b> A school or department buys seats at Basic or Standard, and a manager there gives the seats to colleagues and moves them as people come and go. Each person keeps their own account and their own saved work. To set one up, email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a> with your institution’s name, level and number of seats.</p>
+        <p><b>Institutional membership: $35 per seat per year at Basic (AELAA Grader), or $70 per seat per year at Standard (AELAA Grader and AELAA Oral Exams).</b> A school or department buys seats at Basic or Standard, and a manager there gives the seats to colleagues and moves them as people come and go. Each person keeps their own account and their own saved work. To set one up, email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a> with your institution’s name, level and number of seats.</p>
       </div>
     </div>
     <div class="wrap two">
@@ -288,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>Copyright © 2026 Alliance of Educators for Learning, Assessment &amp; Accreditation. All rights reserved.</span>
-    <span><a href="https://grader.aelaa.org">AELAA Grader</a> · AELAA Oral Exams <span class="soon">Coming soon</span> · <a href="accreditation/">Accreditation</a> · <a href="college-finder/" target="_blank" rel="noopener">College Finder</a> · <a href="terms/">Terms of Use</a></span>
+    <span><a href="https://grader.aelaa.org">AELAA Grader</a> · <a href="https://exam.aelaa.org">AELAA Oral Exams</a> · <a href="college-finder/" target="_blank" rel="noopener">College Finder</a> · <a href="terms/">Terms of Use</a></span>
   </div>
 </footer>
 </body>

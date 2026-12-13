@@ -88,6 +88,10 @@ section.band{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:6
 .note{margin-top:16px;font-size:14.5px;color:#A9B5D0}
 @media (max-width:820px){.grader-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* oral exams */
+.oral .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.oral .oral-note{margin:0 0 28px;font-size:15px;color:var(--muted)}
+
 /* demo video */
 .demo-video{width:100%;max-width:960px;aspect-ratio:16/9;display:block;border-radius:10px;background:#000;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(35,71,184,.12)}
 .demo-foot{margin-top:14px;font-size:15px;color:var(--muted)}
@@ -134,8 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <nav aria-label="Main">
       <a href="#about">关于</a>
       <a href="#grader">AELAA 阅卷系统</a>
-      <a href="#demo">演示</a>
-      <a href="accreditation/">认证工具</a>
+      <a href="https://exam.aelaa.org">AELAA 口试系统</a>
       <a href="../college-finder/?lang=zh" target="_blank" rel="noopener">院校查询</a>
       <a href="#membership">会员</a>
       <a href="#contact">联系我们</a>
@@ -154,7 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="actions">
           <a class="btn solid" href="#membership">成为会员</a>
           <a class="btn ghost" href="https://grader.aelaa.org/zh/">打开 AELAA 阅卷系统</a>
-          <span class="btn disabled" aria-disabled="true">AELAA 口试系统 <span class="soon">即将推出</span></span>
+          <a class="btn ghost" href="https://exam.aelaa.org">打开 AELAA 口试系统</a>
         </div>
       </div>
       <div class="mark" aria-hidden="true"><img src="../logo.png" alt=""></div>
@@ -193,7 +196,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="actions">
           <a class="btn solid" href="https://grader.aelaa.org/zh/">打开 AELAA 阅卷系统</a>
           <a class="btn ghost" href="#demo" style="color:#fff;border-color:#9FB4FF">观看 2 分钟演示</a>
-          <span class="btn disabled" aria-disabled="true">AELAA 口试系统 <span class="soon">即将推出</span></span>
         </div>
         <p class="note">所有 AELAA 会员均可使用，并可免费试用一周。请用会员登记的邮箱登录。答题卡在浏览器本地识别，学生姓名和扫描图像不会离开您的电脑。</p>
       </div>
@@ -224,6 +226,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section class="band oral" id="oral-exams">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">会员权益 · 现已开放</span>
+        <h2>AELAA 口试系统</h2>
+        <p>由 AI 考官为学生进行口试。学生在浏览器中口头作答，您先审阅文字记录和建议成绩，再决定是否发布。</p>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="https://exam.aelaa.org">打开 AELAA 口试系统</a>
+      </div>
+      <p class="oral-note">目前仅支持语音。标准版和高级版会员均可使用，请用会员登记的邮箱登录。</p>
+      <div class="trial">
+        <p><b>AELAA 口试系统机构会员：每个名额每年 ¥500。</b>每个名额即一个标准版会员，可同时使用 AELAA 口试系统和 AELAA 阅卷系统。学校或院系购买名额后，由本单位管理员分配给同事，并可随人员变动随时调整。每人使用自己的账户，各自保存的内容互不影响。如需开通，请发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20Oral%20Exams%20institutional%20membership">contactaelaa@gmail.com</a>，注明机构名称和名额数量。</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="membership">
     <div class="wrap">
       <div class="head">
@@ -232,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p>会员面向教师、教学评估人员和认证工作负责人开放。请根据所需工具选择会员等级。每个等级按年付费，可用银行卡（Visa、Mastercard 等）以人民币安全支付，入会后还能与面临同样问题的同行交流。</p>
       </div>
       <div class="trial">
-        <p><b>免费试用一周。</b>初次使用 AELAA？在 AELAA 阅卷系统注册账户即可免费使用七天（AELAA 口试系统 <span class="soon">即将推出</span>）。每个邮箱限试用一次。试用期满后账户将暂停使用，用同一邮箱缴纳会员费后即可恢复。</p>
+        <p><b>免费试用一周。</b>初次使用 AELAA？在 AELAA 阅卷系统注册账户即可免费使用七天。每个邮箱限试用一次。试用期满后账户将暂停使用，用同一邮箱缴纳会员费后即可恢复。</p>
         <a class="btn ghost" href="https://grader.aelaa.org/zh/">开始免费试用</a>
       </div>
       <p class="tip-note"><b>支持银行卡（Visa、Mastercard 等），以人民币付款，无额外费用。</b>支付宝和微信支付正在开通中。所有款项一经支付概不退还，建议先免费试用一周再做决定（<a href="terms/#refunds">退款政策</a>）。付款时请填写您登录阅卷系统的邮箱。</p>
@@ -246,14 +265,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="tier">
           <span class="eyebrow">标准版</span>
           <p class="price">¥540 <small>/ 年</small></p>
-          <ul><li>AELAA 阅卷系统</li><li><span class="soon">即将推出</span><br>AELAA 口试系统</li></ul>
+          <ul><li>AELAA 阅卷系统</li><li><a href="https://exam.aelaa.org">AELAA 口试系统</a>（仅语音）</li></ul>
           <span class="btn disabled" aria-disabled="true">加入标准版</span>
         </div>
         <div class="tier">
           <span class="eyebrow">高级版</span>
-          <p class="price">¥36,000 <small>首年</small></p>
-          <p class="price-note">之后每年 ¥3,600</p>
-          <ul><li>AELAA 阅卷系统</li><li><span class="soon">即将推出</span><br>AELAA 口试系统</li><li><span class="soon">即将推出</span><br><a href="accreditation/">认证工具</a>：课程映射、CIR 报告生成器和 AACSB 问答资料库</li></ul>
+          <p class="price">¥3,600 <small>/ 年</small></p>
+          <ul><li>AELAA 阅卷系统</li><li><a href="https://exam.aelaa.org">AELAA 口试系统</a>（仅语音）</li><li>含 ¥3,600 同事名额：基础版每个名额 ¥180，标准版每个名额 ¥360，可任意组合（例如 20 个基础版、10 个标准版，或 10 个基础版加 5 个标准版）</li></ul>
           <span class="btn disabled" aria-disabled="true">加入高级版</span>
         </div>
       </div>
@@ -266,7 +284,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="wrap">
       <div class="trial">
-        <p><b>机构会员：基础版每个名额每年 ¥250，标准版每个名额每年 ¥500。</b>学校或院系可购买基础版或标准版名额，由本单位管理员分配给同事，并可随人员变动随时调整。每人使用自己的账户，各自保存的内容互不影响。如需开通，请发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a>，注明机构名称、等级和名额数量。</p>
+        <p><b>机构会员：基础版（AELAA 阅卷系统）每个名额每年 ¥250，标准版（AELAA 阅卷系统和口试系统）每个名额每年 ¥500。</b>学校或院系可购买基础版或标准版名额，由本单位管理员分配给同事，并可随人员变动随时调整。每人使用自己的账户，各自保存的内容互不影响。如需开通，请发邮件至 <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20institutional%20membership">contactaelaa@gmail.com</a>，注明机构名称、等级和名额数量。</p>
       </div>
     </div>
     <div class="wrap two">
@@ -290,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>版权所有 © 2026 Alliance of Educators for Learning, Assessment &amp; Accreditation（学习、评估与认证教育者联盟）。保留所有权利。</span>
-    <span><a href="https://grader.aelaa.org/zh/">AELAA 阅卷系统</a> · AELAA 口试系统 <span class="soon">即将推出</span> · <a href="accreditation/">认证工具</a> · <a href="../college-finder/?lang=zh" target="_blank" rel="noopener">院校查询</a> · <a href="terms/">使用条款</a></span>
+    <span><a href="https://grader.aelaa.org/zh/">AELAA 阅卷系统</a> · <a href="https://exam.aelaa.org">AELAA 口试系统</a> · <a href="../college-finder/?lang=zh" target="_blank" rel="noopener">院校查询</a> · <a href="terms/">使用条款</a></span>
   </div>
 </footer>
 </body>
