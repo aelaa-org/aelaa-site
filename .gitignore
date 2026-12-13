@@ -25,7 +25,7 @@ Thumbs.db
 # Temporary upload staging
 _upload-tmp/
 
-# Accreditation area: kept locally, not published on aelaa.org
+# Accreditation area and Chinese site: kept locally, not published on aelaa.org
 /accreditation/
-/zh/accreditation/
+/zh/
 /depository/

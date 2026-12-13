@@ -1,5 +1,5 @@
 # AELAA (aelaa.org and its apps). Automated scraping, copying or AI training
-# on AELAA content is not permitted: https://aelaa.org/terms/ (Chinese: https://aelaa.org/zh/terms/)
+# on AELAA content is not permitted: https://aelaa.org/terms/
 #
 # AI training crawlers, AI agents, site copiers and SEO scrapers: no access.
 User-agent: GPTBot
