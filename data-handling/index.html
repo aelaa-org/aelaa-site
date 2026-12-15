@@ -59,7 +59,8 @@ footer .wrap{max-width:1080px;display:flex;justify-content:space-between;gap:12p
 
   <h2>What AELAA keeps</h2>
   <ul>
-    <li><b>Audio:</b> no recording of the exam audio is kept today. The audio passes through LiveKit and the speech services below while the exam runs, and is not stored afterwards.</li>
+    <li><b>Audio recordings:</b> each exam’s audio (the student’s and the examiner’s voices) is recorded and stored, encrypted, in AELAA’s private Cloudflare storage. The instructor and staff they authorize can listen to a recording, and each listen is logged. Recordings are deleted automatically 30 days after the exam, and each deletion is logged.</li>
+    <li><b>Daily database backups</b> are kept in the same private storage and deleted after 30 days.</li>
     <li><b>Transcripts, proposed and released grades, consent records, rosters and exam files</b> are kept on AELAA’s own computer, which runs the app, until the instructor deletes the attempt or the exam. They are not yet deleted automatically after a set time.</li>
     <li><b>Copies of the database</b> made on that computer when the software is updated, and <b>working logs</b> that can include student names, are not yet deleted automatically.</li>
     <li><b>Instructors’ account and membership records</b> are kept while the AELAA account exists.</li>
@@ -85,9 +86,9 @@ footer .wrap{max-width:1080px;display:flex;justify-content:space-between;gap:12p
   <section class="co" id="livekit">
   <h3>LiveKit</h3>
   <dl>
-    <dt>What it does</dt><dd>Carries the live audio between the student’s browser and the AI examiner, and passes speech to the two speech services below.</dd>
+    <dt>What it does</dt><dd>Carries the live audio between the student’s browser and the AI examiner, passes speech to the two speech services below, and runs the recorder that uploads each exam’s audio to AELAA’s own private storage (see Cloudflare below).</dd>
     <dt>What it receives</dt><dd>The student’s voice and the examiner’s voice, live.</dd>
-    <dt>How long it keeps it</dt><dd>LiveKit says it does not record or store audio, and keeps analytics data about each session for at most 14 days. The app turns off LiveKit’s own session recording. <a href="https://livekit.com/security">LiveKit: security</a></dd>
+    <dt>How long it keeps it</dt><dd>LiveKit says it does not record or store audio itself, and keeps analytics data about each session for at most 14 days. The app turns off LiveKit’s own session recording; the exam recording goes straight to AELAA’s storage. <a href="https://livekit.com/security">LiveKit: security</a></dd>
   </dl>
   </section>
   <section class="co" id="assemblyai">
@@ -109,9 +110,9 @@ footer .wrap{max-width:1080px;display:flex;justify-content:space-between;gap:12p
   <section class="co" id="cloudflare">
   <h3>Cloudflare</h3>
   <dl>
-    <dt>What it does</dt><dd>Provides the secure connection to exam.aelaa.org: every page and request passes through it.</dd>
-    <dt>What it receives</dt><dd>Everything sent between browsers and the app, including rosters, transcripts and grades shown to instructors.</dd>
-    <dt>How long it keeps it</dt><dd>Passed through, not stored as content; Cloudflare keeps its own service logs under its privacy policy. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare: privacy policy</a></dd>
+    <dt>What it does</dt><dd>Provides the secure connection to exam.aelaa.org (every page and request passes through it), and AELAA’s private, encrypted storage for exam recordings and daily database backups (Cloudflare R2).</dd>
+    <dt>What it receives</dt><dd>Everything sent between browsers and the app, including rosters, transcripts and grades shown to instructors; each exam’s audio recording; and a full copy of the database each day.</dd>
+    <dt>How long it keeps it</dt><dd>Recordings are deleted automatically 30 days after the exam, and database backups after 30 days. Traffic passing through is not stored as content; Cloudflare keeps its own service logs under its privacy policy. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare: privacy policy</a></dd>
   </dl>
   </section>
   <section class="co" id="resend">
