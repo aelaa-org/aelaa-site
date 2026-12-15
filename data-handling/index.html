@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How AELAA Oral Exams handles data | AELAA</title>
+<meta name="description" content="Every outside company that receives data from AELAA Oral Exams, what each receives and how long each keeps it.">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --blue:#2347B8; --ink:#14213D; --muted:#4D5872; --mist:#EEF2FB; --line:#D8DEEA;
+  --display:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 var(--body)}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px/1 var(--display);color:var(--ink);text-decoration:none}
+.brand img{height:34px;width:auto}
+main{padding:44px 0 56px}
+.eyebrow{font:600 13px/1.45 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+h1{font:800 clamp(30px,4vw,40px)/1.15 var(--display);margin:0 0 8px;letter-spacing:-.01em}
+h2{font:700 20px/1.3 var(--display);margin:34px 0 8px}
+h3{font:700 16px/1.3 var(--display);margin:22px 0 8px}
+p,li{margin:0 0 12px}
+ul{padding-left:22px;margin:0 0 12px}
+.meta{color:var(--muted);font-size:15px}
+footer{background:var(--mist);border-top:1px solid var(--line);padding:24px 0;font-size:14.5px;color:var(--muted)}
+.co{border-top:1px solid var(--line);padding-top:4px}
+.co dl{margin:0 0 12px;display:grid;grid-template-columns:170px 1fr;gap:6px 16px}
+.co dt{font-weight:600;color:var(--muted)}
+.co dd{margin:0}
+@media(max-width:620px){.co dl{grid-template-columns:1fr;gap:2px}.co dd{margin-bottom:8px}}
+footer .wrap{max-width:1080px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../logo.png" alt="">AELAA</a>
+    <a href="../">← aelaa.org</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Legal</p>
+  <h1>How AELAA Oral Exams handles data</h1>
+  <p class="meta">Last checked December 15, 2026</p>
+
+  <p>This page lists every outside company that receives data when an instructor uses AELAA Oral Exams at exam.aelaa.org, what each one receives, and how long each one keeps it. It also says what AELAA keeps itself. We update this page before we add or replace a company. Students with questions about their own records should ask their instructor first.</p>
+  <p>Exams are voice only: no camera is used and no video is recorded. AELAA does not use students’ voices, transcripts or grades to train AI models, and does not sell them or use them for advertising. How long each company keeps data is what that company publishes, linked below; their terms can change.</p>
+
+  <h2>What AELAA keeps</h2>
+  <ul>
+    <li><b>Audio:</b> no recording of the exam audio is kept today. The audio passes through LiveKit and the speech services below while the exam runs, and is not stored afterwards.</li>
+    <li><b>Transcripts, proposed and released grades, consent records, rosters and exam files</b> are kept on AELAA’s own computer, which runs the app, until the instructor deletes the attempt or the exam. They are not yet deleted automatically after a set time.</li>
+    <li><b>Copies of the database</b> made on that computer when the software is updated, and <b>working logs</b> that can include student names, are not yet deleted automatically.</li>
+    <li><b>Instructors’ account and membership records</b> are kept while the AELAA account exists.</li>
+  </ul>
+
+  <h2>Companies that receive student data</h2>
+  <section class="co" id="openai">
+  <h3>OpenAI</h3>
+  <dl>
+    <dt>What it does</dt><dd>Runs the live AI examiner (it chooses each next question, and a second model checks the examiner’s lines). After the exam, it is one of the two grading models and writes the combined proposed grade. It also checks answer keys and powers the instructor’s drafting assistant.</dd>
+    <dt>What it receives</dt><dd>During the exam: what the student says, as text, <b>not anonymized</b>. For grading: the transcript with the student’s name, student ID and email replaced by placeholders, plus the rubric and exam files. For the assistant: course files the instructor uploads.</dd>
+    <dt>How long it keeps it</dt><dd>OpenAI says API inputs and outputs are kept for up to 30 days for abuse monitoring and then deleted, unless the law requires longer, and are not used to train its models. <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI: your data</a></dd>
+  </dl>
+  </section>
+  <section class="co" id="google-gemini">
+  <h3>Google (Gemini API, paid plan)</h3>
+  <dl>
+    <dt>What it does</dt><dd>The second grading model, which proposes a grade on its own before the two are combined.</dd>
+    <dt>What it receives</dt><dd>The transcript with the student’s name, student ID and email replaced by placeholders, plus the rubric and exam files.</dd>
+    <dt>How long it keeps it</dt><dd>Google says it keeps prompts and outputs for up to 55 days for abuse monitoring, and that on the paid plan it does not use them to improve its products. <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Google: Gemini API abuse monitoring</a></dd>
+  </dl>
+  </section>
+  <section class="co" id="livekit">
+  <h3>LiveKit</h3>
+  <dl>
+    <dt>What it does</dt><dd>Carries the live audio between the student’s browser and the AI examiner, and passes speech to the two speech services below.</dd>
+    <dt>What it receives</dt><dd>The student’s voice and the examiner’s voice, live.</dd>
+    <dt>How long it keeps it</dt><dd>LiveKit says it does not record or store audio, and keeps analytics data about each session for at most 14 days. The app turns off LiveKit’s own session recording. <a href="https://livekit.com/security">LiveKit: security</a></dd>
+  </dl>
+  </section>
+  <section class="co" id="assemblyai">
+  <h3>AssemblyAI (through LiveKit)</h3>
+  <dl>
+    <dt>What it does</dt><dd>Turns what the student says into text, live.</dd>
+    <dt>What it receives</dt><dd>The student’s voice.</dd>
+    <dt>How long it keeps it</dt><dd>LiveKit says the speech companies it uses are required by contract not to keep, log or train on this data. <a href="https://livekit.com/legal/subprocessors">LiveKit: subprocessors</a></dd>
+  </dl>
+  </section>
+  <section class="co" id="cartesia">
+  <h3>Cartesia (through LiveKit)</h3>
+  <dl>
+    <dt>What it does</dt><dd>Turns the examiner’s lines into speech.</dd>
+    <dt>What it receives</dt><dd>The examiner’s lines, which include the student’s name in the greeting and closing.</dd>
+    <dt>How long it keeps it</dt><dd>As for AssemblyAI: LiveKit says it is required not to keep, log or train on this data.</dd>
+  </dl>
+  </section>
+  <section class="co" id="cloudflare">
+  <h3>Cloudflare</h3>
+  <dl>
+    <dt>What it does</dt><dd>Provides the secure connection to exam.aelaa.org: every page and request passes through it.</dd>
+    <dt>What it receives</dt><dd>Everything sent between browsers and the app, including rosters, transcripts and grades shown to instructors.</dd>
+    <dt>How long it keeps it</dt><dd>Passed through, not stored as content; Cloudflare keeps its own service logs under its privacy policy. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare: privacy policy</a></dd>
+  </dl>
+  </section>
+  <section class="co" id="resend">
+  <h3>Resend</h3>
+  <dl>
+    <dt>What it does</dt><dd>Sends email from the app.</dd>
+    <dt>What it receives</dt><dd>The student’s name and email address, their personal exam link, and messages about results.</dd>
+    <dt>How long it keeps it</dt><dd>Resend keeps a log of each email sent, including its content, for a limited period under its own terms. <a href="https://resend.com">Resend</a></dd>
+  </dl>
+  </section>
+
+  <h2>Companies that receive instructor data only</h2>
+  <section class="co" id="supabase">
+  <h3>Supabase</h3>
+  <dl>
+    <dt>What it does</dt><dd>Holds AELAA’s member list, shared with the AELAA Grader.</dd>
+    <dt>What it receives</dt><dd>The instructor’s email, sign-in check and membership dates. No student data.</dd>
+    <dt>How long it keeps it</dt><dd>While the AELAA account exists.</dd>
+  </dl>
+  </section>
+  <section class="co" id="zeffy">
+  <h3>Zeffy</h3>
+  <dl>
+    <dt>What it does</dt><dd>Takes membership and exam-allowance payments.</dd>
+    <dt>What it receives</dt><dd>The payer’s name, email and payment details. AELAA never sees card or bank details.</dd>
+    <dt>How long it keeps it</dt><dd>Under Zeffy’s own terms and privacy policy.</dd>
+  </dl>
+  </section>
+  <section class="co" id="zapier">
+  <h3>Zapier</h3>
+  <dl>
+    <dt>What it does</dt><dd>Tells the app when an exam-allowance top-up has been paid on Zeffy.</dd>
+    <dt>What it receives</dt><dd>The payer’s email and the amount paid.</dd>
+    <dt>How long it keeps it</dt><dd>Zapier says it keeps the history of each run for about 29 to 69 days. <a href="https://zapier.com/legal/data-retention-deletion">Zapier: data retention</a></dd>
+  </dl>
+  </section>
+
+  <h2>Not used with student data</h2>
+  <p>Anthropic (Claude) is used only for test runs with simulated students. The live app does not send it student data.</p>
+
+  <p>See also the <a href="../terms/#oral-exams-data">Terms of Use</a> (sections 5 and 6) and the <a href="https://exam.aelaa.org/privacy">student privacy page</a>. Questions: <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20Oral%20Exams%20data">contactaelaa@gmail.com</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Copyright © 2026 Alliance of Educators for Learning, Assessment &amp; Accreditation. All rights reserved.</span>
+    <span><a href="https://exam.aelaa.org">AELAA Oral Exams</a> · <a href="../terms/">Terms of Use</a> · <a href="./">How Oral Exams handles data</a></span>
+  </div>
+</footer>
+</body>
+</html>
