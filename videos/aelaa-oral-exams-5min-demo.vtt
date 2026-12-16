@@ -1,233 +1,237 @@
 WEBVTT
 
 1
-00:00:04.291 --> 00:00:08.371
+00:00:04.280 --> 00:00:08.360
 Welcome to AELAA Oral Exams.
 
 2
-00:00:08.391 --> 00:00:14.638
+00:00:08.380 --> 00:00:14.627
 It lets you give every student a spoken exam, even in a large class.
 
 3
-00:00:14.658 --> 00:00:20.851
+00:00:14.647 --> 00:00:20.840
 An AI examiner asks the questions out loud, follows up on each answer,
 
 4
-00:00:20.871 --> 00:00:23.171
+00:00:20.860 --> 00:00:23.160
 and never gives the answer away.
 
 5
-00:00:23.191 --> 00:00:28.400
+00:00:23.180 --> 00:00:28.389
 Afterwards, AI graders propose scores with quotes from the transcript,
 
 6
-00:00:28.420 --> 00:00:32.072
+00:00:28.409 --> 00:00:32.061
 and nothing reaches a student until you have reviewed it.
 
 7
-00:00:33.079 --> 00:00:34.279
+00:00:33.065 --> 00:00:34.265
 Why an oral exam?
 
 8
-00:00:34.299 --> 00:00:39.916
+00:00:34.285 --> 00:00:39.902
 Because a student has to explain their thinking in their own words, in real time.
 
 9
-00:00:39.936 --> 00:00:43.129
+00:00:39.922 --> 00:00:43.115
 It is much harder to outsource to a chatbot,
 
 10
-00:00:43.149 --> 00:00:46.399
+00:00:43.135 --> 00:00:46.385
 and it shows you who really understands the material.
 
 11
-00:00:51.007 --> 00:00:53.456
+00:00:50.979 --> 00:00:53.428
 When you sign in, you see your exams.
 
 12
-00:00:53.476 --> 00:00:59.515
+00:00:53.448 --> 00:00:59.487
 To start a new one, give it a title, a length in minutes, and the number of attempts.
 
 13
-00:00:59.535 --> 00:01:05.273
+00:00:59.507 --> 00:01:05.245
 Here is one I have already set up, a twelve-minute oral final for a pricing course.
 
 14
-00:01:05.982 --> 00:01:13.094
+00:01:05.946 --> 00:01:13.058
 The tabs run left to right, in the order you set an exam up: consent, what the course covered,
 
 15
-00:01:13.114 --> 00:01:19.204
+00:01:13.078 --> 00:01:19.168
 your materials and answer keys, the exam topics, and the rubric.
 
 16
-00:01:19.881 --> 00:01:25.301
+00:01:19.859 --> 00:01:25.279
 Each topic has a title the student sees, and instructions only the examiner sees.
 
 17
-00:01:25.321 --> 00:01:31.933
+00:01:25.299 --> 00:01:31.911
 Here, I ask the examiner to probe the price each student's team chose for their project,
 
 18
-00:01:31.953 --> 00:01:33.713
+00:01:31.931 --> 00:01:33.691
 and the evidence behind it.
 
 19
-00:01:33.733 --> 00:01:39.203
+00:01:33.711 --> 00:01:39.181
 You can also put topics in a pool, so each student draws a different set.
 
 20
-00:01:39.736 --> 00:01:42.736
+00:01:39.721 --> 00:01:42.721
 The rubric says how answers are scored.
 
 21
-00:01:42.756 --> 00:01:49.248
+00:01:42.741 --> 00:01:49.233
 Each dimension has levels, with points and a one-line description, and you can write your own,
 
 22
-00:01:49.268 --> 00:01:53.678
+00:01:49.253 --> 00:01:53.663
 upload one, or let the assistant draft it from your materials.
 
 23
-00:01:54.647 --> 00:01:59.003
+00:01:54.626 --> 00:01:58.982
 Upload your class roster, and each student gets a personal link to email.
 
 24
-00:01:59.023 --> 00:02:02.566
+00:01:59.002 --> 00:02:02.545
 There are no student accounts and nothing to install.
 
 25
-00:02:03.345 --> 00:02:08.490
+00:02:03.327 --> 00:02:08.472
 Students who need extra time, or who need to type instead of speak, get it here.
 
 26
-00:02:08.510 --> 00:02:14.743
+00:02:08.492 --> 00:02:14.725
 And before the real exam, you can open a preview link and take the exam yourself,
 
 27
-00:02:14.763 --> 00:02:20.640
+00:02:14.745 --> 00:02:20.622
 or run a rehearsal with two simulated students, to check that your topics and rubric work.
 
 28
-00:02:25.218 --> 00:02:28.430
+00:02:25.305 --> 00:02:28.337
 This is what Avery, one of the students, sees.
 
 29
-00:02:28.450 --> 00:02:36.110
+00:02:28.357 --> 00:02:36.117
 Her topics, and what she needs: a computer with a microphone, headphones, and a quiet room.
 
 30
-00:02:36.130 --> 00:02:39.390
-First, she agrees to be recorded.
+00:02:36.137 --> 00:02:39.584
+First, she reads what happens and agrees.
 
 31
-00:02:39.410 --> 00:02:41.820
-Then she checks her microphone.
+00:02:39.604 --> 00:02:44.597
+No audio is recorded: only a written transcript is kept.
 
 32
-00:02:43.707 --> 00:02:47.299
-When the bar moves, she continues, and presses Begin.
+00:02:44.617 --> 00:02:47.027
+Then she checks her microphone.
 
 33
-00:02:47.319 --> 00:02:50.199
-The clock starts, and the examiner speaks.
+00:02:48.699 --> 00:02:52.291
+When the bar moves, she continues, and presses Begin.
 
 34
-00:02:50.219 --> 00:02:53.669
-Its words appear on screen, so she can read along.
+00:02:52.311 --> 00:02:55.191
+The clock starts, and the examiner speaks.
 
 35
-00:02:54.524 --> 00:02:59.654
-Avery answers out loud, and the examiner follows up, one question at a time.
+00:02:55.211 --> 00:02:58.661
+Its words appear on screen, so she can read along.
 
 36
-00:02:59.671 --> 00:03:05.734
-If her microphone drops, the exam pauses and the clock stops, so she loses nothing.
+00:02:59.528 --> 00:03:04.658
+Avery answers out loud, and the examiner follows up, one question at a time.
 
 37
-00:03:10.388 --> 00:03:17.550
-When an exam ends, two AI graders score the anonymized transcript against your rubric,
+00:03:04.675 --> 00:03:10.738
+If her microphone drops, the exam pauses and the clock stops, so she loses nothing.
 
 38
-00:03:17.780 --> 00:03:20.080
-compare notes, and propose a grade.
+00:03:15.410 --> 00:03:22.572
+When an exam ends, two AI graders score the anonymized transcript against your rubric,
 
 39
-00:03:20.100 --> 00:03:22.880
-Here are three finished exams.
+00:03:22.802 --> 00:03:25.102
+compare notes, and propose a grade.
 
 40
-00:03:22.900 --> 00:03:24.910
-Let's open Mateo's.
+00:03:25.122 --> 00:03:27.902
+Here are three finished exams.
 
 41
-00:03:27.304 --> 00:03:32.195
-Mateo sounded confident, but the graders noticed he never gave a single number from his
+00:03:27.922 --> 00:03:29.932
+Let's open Mateo's.
 
 42
-00:03:32.215 --> 00:03:33.388
-own project.
+00:03:32.353 --> 00:03:37.244
+Mateo sounded confident, but the graders noticed he never gave a single number from his
 
 43
-00:03:33.408 --> 00:03:39.175
-So Use of evidence gets one out of four, with his own words quoted as proof.
+00:03:37.264 --> 00:03:38.437
+own project.
 
 44
-00:03:39.195 --> 00:03:42.965
-Each score has a reason, and a comment written for the student.
+00:03:38.457 --> 00:03:44.224
+So Use of evidence gets one out of four, with his own words quoted as proof.
 
 45
-00:03:43.493 --> 00:03:48.190
-You can change any score or comment, then save and release.
+00:03:44.244 --> 00:03:48.014
+Each score has a reason, and a comment written for the student.
 
 46
-00:03:48.210 --> 00:03:51.177
-Students see only what you release.
+00:03:48.539 --> 00:03:53.236
+You can change any score or comment, then save and release.
 
 47
-00:03:51.197 --> 00:03:56.487
-For the whole class, export grades straight to Canvas or Brightspace.
+00:03:53.256 --> 00:03:56.223
+Students see only what you release.
 
 48
-00:03:58.319 --> 00:04:02.392
-Class patterns show which parts of the rubric the class found hardest,
+00:03:56.243 --> 00:04:01.533
+For the whole class, export grades straight to Canvas or Brightspace.
 
 49
-00:04:02.412 --> 00:04:04.832
-a hint about what to reteach.
+00:04:03.360 --> 00:04:07.433
+Class patterns show which parts of the rubric the class found hardest,
 
 50
-00:04:04.852 --> 00:04:12.702
-And privacy is built in: only the transcript, with names removed, ever goes to the AI graders.
+00:04:07.453 --> 00:04:09.873
+a hint about what to reteach.
 
 51
-00:04:17.458 --> 00:04:22.921
-AELAA Oral Exams comes with the Standard membership, seventy-five dollars a year,
+00:04:09.893 --> 00:04:17.743
+And privacy is built in: only the transcript, with names removed, ever goes to the AI graders.
 
 52
-00:04:23.071 --> 00:04:25.291
-which also includes the AELAA Grader.
+00:04:22.512 --> 00:04:27.975
+AELAA Oral Exams comes with the Standard membership, seventy-five dollars a year,
 
 53
-00:04:25.311 --> 00:04:28.331
-Schools can buy seats for their faculty.
+00:04:28.125 --> 00:04:30.345
+which also includes the AELAA Grader.
 
 54
-00:04:28.351 --> 00:04:34.247
-And for a full walk-through, the thirty-minute webinar includes a year of access.
+00:04:30.365 --> 00:04:33.385
+Schools can buy seats for their faculty.
 
 55
-00:04:35.257 --> 00:04:37.628
-Find us at aelaa.
+00:04:33.405 --> 00:04:39.301
+And for a full walk-through, the thirty-minute webinar includes a year of access.
 
 56
-00:04:37.648 --> 00:04:42.755
-org, or write to contactaelaa@gmail.
+00:04:40.304 --> 00:04:42.675
+Find us at aelaa.
 
 57
-00:04:42.775 --> 00:04:43.261
-com.
+00:04:42.695 --> 00:04:47.802
+org, or write to contactaelaa@gmail.
 
 58
-00:04:43.281 --> 00:04:45.358
+00:04:47.822 --> 00:04:48.308
+com.
+
+59
+00:04:48.328 --> 00:04:50.405
 Thank you for watching!
