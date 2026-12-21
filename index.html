@@ -112,6 +112,9 @@ li .soon{margin:4px 0 2px}
 .trial{background:var(--mist);border-radius:10px;padding:18px 22px;margin-bottom:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .trial p{flex:1;min-width:260px}
 .tip-note{margin:0 0 18px;font-size:15px}
+.plan-head{margin:8px 0 18px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.plan-head p{margin:0;color:var(--muted);font-size:15.5px}
+.tier .pay-as{margin:0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .pay-note{margin:0 0 12px;font-size:15px}
 #webinars,#oral-demo,#institutions{scroll-margin-top:112px}
 @media (max-width:700px){#webinars,#oral-demo,#institutions{scroll-margin-top:140px}}
@@ -262,7 +265,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="head">
         <span class="eyebrow">Membership</span>
         <h2>Join AELAA</h2>
-        <p>Membership is open to educators, assessment staff and accreditation coordinators. Choose the level that covers the tools you need. Every level is a yearly fee, paid online by credit or debit card or by bank transfer, and includes a community of colleagues working on the same problems.</p>
+        <p>Membership is open to educators, assessment staff and accreditation coordinators. Choose the level that covers the tools you need, then choose an annual or a monthly membership. Both are paid online by credit or debit card or by bank transfer, and include a community of colleagues working on the same problems.</p>
+        <p><b>Annual membership: two ways to pay</b>, the annual membership fee or the webinar fee. <b>Monthly membership: one way to pay</b>, the monthly fee, and you can cancel anytime.</p>
       </div>
       <div class="trial">
         <p><b>Try it free for one week.</b> New to AELAA? Create an account on the AELAA Grader and use it free for seven days. Each email gets one trial. When the week ends, the account is paused until you pay for a membership with the same email.</p>
@@ -270,24 +274,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <p class="pay-note"><b>Ways to pay:</b> credit or debit card (Visa, Mastercard, American Express), Apple Pay or Google Pay on supported devices, or US bank transfer (ACH/eCheck). Checkout is run by Zeffy, a payment platform for nonprofits; AELAA never sees or stores your card or bank details.</p>
       <p class="tip-note"><b>At checkout, Zeffy adds an optional tip for Zeffy itself (not AELAA); you can change the tip to $0 and pay only the membership fee.</b> All payments are final and non-refundable, so please use your free week to decide first (<a href="terms/#refunds">refund policy</a>).</p>
+      <div class="plan-head" id="annual">
+        <h3>Annual membership: pay the annual fee or the webinar fee</h3>
+        <p>Pay the annual membership fee, or pay the webinar fee for the same level: each webinar includes one year of membership (<a href="#webinars">webinars</a>). Choose the webinar fee if your institution reimburses training or webinar fees but not memberships. Either way you get one year of access.</p>
+      </div>
       <div class="tiers">
         <div class="tier">
           <span class="eyebrow">Basic</span>
           <p class="price">$39 <small>/ year</small></p>
           <ul><li>AELAA Grader</li></ul>
+          <p class="pay-as"><b>Two ways to pay:</b> the $39 annual fee, or the $39 <a href="#webinar">AELAA Grader webinar</a> fee.</p>
           <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships">Join Basic: pay by card or bank</a>
         </div>
         <div class="tier">
           <span class="eyebrow">Standard</span>
           <p class="price">$75 <small>/ year</small></p>
           <ul><li>AELAA Grader</li><li><a href="https://exam.aelaa.org">AELAA Oral Exams</a> (voice only, up to 1,150 exam minutes a year; <a href="#oral-exams">top-ups</a> $0.065 a minute)</li></ul>
+          <p class="pay-as"><b>Two ways to pay:</b> the $75 annual fee, or the $75 <a href="#oral-webinar">AELAA Oral Exams webinar</a> fee.</p>
           <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships">Join Standard: pay by card or bank</a>
         </div>
         <div class="tier">
           <span class="eyebrow">Premium</span>
           <p class="price">$500 <small>/ year</small></p>
           <ul><li>AELAA Grader</li><li><a href="https://exam.aelaa.org">AELAA Oral Exams</a> (voice only, up to 1,150 exam minutes a year; <a href="#oral-exams">top-ups</a> $0.065 a minute)</li><li>$500 of seats for colleagues: Basic seats at $25 each and Standard seats at $50 each, in any mix (for example 20 Basic, 10 Standard, or 10 Basic and 5 Standard)</li></ul>
+          <p class="pay-as"><b>One way to pay:</b> the $500 annual fee. Premium has no webinar version.</p>
           <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships">Join Premium: pay by card or bank</a>
+        </div>
+      </div>
+      <div class="plan-head" id="monthly">
+        <h3>Monthly membership: pay the monthly fee only, cancel anytime</h3>
+        <p>A monthly membership is paid only as a monthly fee. It can’t be paid as a webinar fee, so if you need a webinar receipt for reimbursement, choose the annual membership above. Monthly members can still watch the webinars for their level free, because the webinars hold the step-by-step instructions for each app. It renews each month until you cancel. <b>Cancel anytime in your Zeffy account</b>: no further charges are made, and access continues to the end of the month you’ve paid for.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <span class="eyebrow">Basic monthly</span>
+          <p class="price">$5 <small>/ month</small></p>
+          <ul><li>AELAA Grader</li><li>Watch the <a href="#webinar">AELAA Grader webinar</a> free, for its step-by-step instructions</li></ul>
+          <p class="pay-as"><b>One way to pay:</b> the $5 monthly fee. Cancel anytime in your Zeffy account.</p>
+          <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships-2">Join Basic monthly: pay by card or bank</a>
+        </div>
+        <div class="tier">
+          <span class="eyebrow">Standard monthly</span>
+          <p class="price">$10 <small>/ month</small></p>
+          <ul><li>AELAA Grader</li><li><a href="https://exam.aelaa.org">AELAA Oral Exams</a> (voice only, up to 100 exam minutes a month)</li><li>Watch both <a href="#webinars">webinars</a> free, for their step-by-step instructions</li></ul>
+          <p class="pay-as"><b>One way to pay:</b> the $10 monthly fee. Cancel anytime in your Zeffy account.</p>
+          <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships-2">Join Standard monthly: pay by card or bank</a>
+        </div>
+        <div class="tier">
+          <span class="eyebrow">Premium monthly</span>
+          <p class="price">$100 <small>/ month</small></p>
+          <ul><li>AELAA Grader</li><li><a href="https://exam.aelaa.org">AELAA Oral Exams</a> (voice only, up to 100 exam minutes a month)</li><li>The same seats for colleagues as annual Premium: $500 of seats, as Basic seats at $25 each and Standard seats at $50 each, in any mix; each Standard seat includes up to 100 Oral Exams minutes a month</li><li>Watch both <a href="#webinars">webinars</a> free, for their step-by-step instructions</li></ul>
+          <p class="pay-as"><b>One way to pay:</b> the $100 monthly fee. Cancel anytime in your Zeffy account.</p>
+          <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/alliance-of-educators-for-learning-assessment-and-accreditations-memberships-2">Join Premium monthly: pay by card or bank</a>
         </div>
       </div>
     </div>
@@ -313,7 +351,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="btn ghost" href="https://www.zeffy.com/en-US/ticketing/aelaa-oral-exams-webinar">Register: Oral Exams webinar</a>
         </div>
       </div>
-      <p class="webinar-note">Pay by card, Apple Pay, Google Pay or US bank transfer (ACH/eCheck) with the email you’ll sign in with; within a few minutes that email has access for one year. <b>Already a paid member?</b> Both webinars are already included with your membership (Standard or Premium for the Oral Exams webinar, any level for the Grader webinar) and with institutional seats, so you don’t need to buy them. <b>Paying for colleagues or for institutional access? Email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20webinar%20for%20our%20institution">contactaelaa@gmail.com</a> before paying</b>, so we can set up seats for your people instead. Both demos are free above: <a href="#demo">Grader</a> and <a href="#oral-demo">Oral Exams</a>.</p>
+      <p class="webinar-note">Pay by card, Apple Pay, Google Pay or US bank transfer (ACH/eCheck) with the email you’ll sign in with; within a few minutes that email has access for one year. <b>Already a paid member?</b> Both webinars are already included with your membership, annual or monthly (Standard or Premium for the Oral Exams webinar, any level for the Grader webinar) and with institutional seats, so you don’t need to buy them. <b>Paying for colleagues or for institutional access? Email <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20webinar%20for%20our%20institution">contactaelaa@gmail.com</a> before paying</b>, so we can set up seats for your people instead. Both demos are free above: <a href="#demo">Grader</a> and <a href="#oral-demo">Oral Exams</a>.</p>
     </div>
     <div class="wrap">
       <div class="trial" id="institutions">
@@ -324,7 +362,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="card">
         <span class="eyebrow">How it works</span>
         <h2>After you pay</h2>
-        <p>Create your account on the Grader with the <b>same email address</b> you paid with, or keep using the account from your free week. Access starts within a few minutes and lasts one year. Renewing early at the same level adds a year to your current end date; moving up to a higher level starts a new year at that level right away.</p>
+        <p>Create your account on the Grader with the <b>same email address</b> you paid with, or keep using the account from your free week. Access starts within a few minutes and lasts one year for an annual membership or a webinar, or one month at a time for a monthly membership until you cancel. Renewing an annual membership early at the same level adds a year to your current end date; moving up to a higher level starts a new year at that level right away.</p>
         <p style="font-size:14.5px">Questions? <a href="mailto:contactaelaa@gmail.com?subject=AELAA%20membership">contactaelaa@gmail.com</a></p>
       </div>
       <div class="card" id="contact">
